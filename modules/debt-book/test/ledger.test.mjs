@@ -213,3 +213,14 @@ test('panelState 无说明的画稿标出来', () => {
   const draws = addDraw({ seq: 0, items: [] }, { desc: '', path: 'C:/b.png', ratio: '1:1', now: NOW }).data
   assert.equal(panelState({ seq: 0, items: [] }, draws, NOW).draws[0].desc, '（无说明）')
 })
+
+test('pickImagePath 只留本机路径和网址，base64 不存', async () => {
+  const img = (await import('../lib/img.mjs')).pickImagePath
+  assert.equal(img('C:/pics/a.png'), 'C:/pics/a.png')
+  assert.equal(img(String.raw`D:\pics\b.jpg`), String.raw`D:\pics\b.jpg`)
+  assert.equal(img('/home/x/c.webp'), '/home/x/c.webp')
+  assert.equal(img('https://example.com/d.png'), 'https://example.com/d.png')
+  assert.equal(img('base64://UklGRlSfAABXRUJQVlA4WAo'), '')
+  assert.equal(img('data:image/png;base64,AAAA'), '')
+  assert.equal(img(''), '')
+})

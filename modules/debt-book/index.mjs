@@ -21,7 +21,7 @@ import {
   updateDebt,
 } from './lib/ledger.mjs'
 import { addDays, duePhrase, matchNoteTrigger, parseDateToken, parseDebtArg, shortDue, ymd } from './lib/parse.mjs'
-import { imageDims, ratioLabel } from './lib/img.mjs'
+import { imageDims, pickImagePath, ratioLabel } from './lib/img.mjs'
 
 const USAGE = [
   '欠账本：',
@@ -250,8 +250,8 @@ export default {
         if (!seg || seg.type !== 'image') continue
         const data = seg.data || {}
         const raw = String(data.file || data.url || data.path || '')
-        const local = /^[a-zA-Z]:[\\/]/.test(raw) || raw.startsWith('/') ? raw : ''
-        const path = local || raw
+        const path = pickImagePath(raw)
+        const local = path && path === raw ? raw : ''
         const fresh = pendingDesc.text && Date.now() - pendingDesc.at < DESC_WINDOW ? pendingDesc.text : ''
         if (fresh) pendingDesc = { text: '', at: 0 }
         const desc = fresh || (local ? basename(local) : '')
