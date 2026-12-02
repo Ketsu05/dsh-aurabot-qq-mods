@@ -12,6 +12,7 @@ import {
   recentDraws,
   renderDigest,
   renderDraws,
+  panelState,
   renderList,
   saveDebts,
   saveDraws,
@@ -19,7 +20,7 @@ import {
   trimDraws,
   updateDebt,
 } from './lib/ledger.mjs'
-import { duePhrase, matchNoteTrigger, parseDateToken, parseDebtArg, shortDue, ymd } from './lib/parse.mjs'
+import { addDays, duePhrase, matchNoteTrigger, parseDateToken, parseDebtArg, shortDue, ymd } from './lib/parse.mjs'
 import { imageDims, ratioLabel } from './lib/img.mjs'
 
 const USAGE = [
@@ -37,7 +38,7 @@ const DESC_WINDOW = 15 * 60 * 1000
 export default {
   id: 'debt-book',
   name: '欠账本',
-  version: '1.0.0',
+  version: '1.1.0',
   api: 1,
   description: '记下答应别人的事和画过的图：每天固定报一次账，/欠账 看、/清了 清、/画稿 找图。',
   defaults: {
@@ -55,6 +56,7 @@ export default {
     { key: 'drawKeep', label: '台账保留条数', type: 'number', min: 50, max: 5000, step: 50, hint: '超了就丢最旧的，默认 500 条。' },
   ],
   navGroup: 'home',
+  panel: 'panel.js',
 
   setup(api) {
     const settings = () => {
@@ -262,6 +264,86 @@ export default {
         return
       }
     })
+
+    // ---- 面板接口（给 panel.js 用，都是只读查询 + 明确的动作）----
+
+    const queryOf = (req) => {
+      try {
+        return new URL(String(req?.url || '/'), 'http://panel.local').searchParams
+      } catch (error) {
+        return new URLSearchParams()
+      }
+    }
+
+    api.route('/state', async () => {
+      const [debts, draws] = await Promise.all([loadDebts(dir()), loadDraws(dir())])
+      return { ok: true, ...panelState(debts, draws) }
+    }, { access: 'panel' })
+
+    api.route('/done', async (req) => {
+      const index = Number(queryOf(req).get('index'))
+      if (!Number.isInteger(index) || index < 1) return { ok: false, message: '编号不对' }
+      const data = await loadDebts(dir())
+      const r = completeDebt(data, index)
+      if (!r.ok) return { ok: false, message: r.message }
+      await saveDebts(dir(), r.data)
+      return { ok: true, message: `清了：${r.item.who} · ${r.item.what}` }
+    }, { access: 'panel' })
+
+    api.route('/add', async (req) => {
+      const q = queryOf(req)
+      const who = String(q.get('who') || '').trim()
+      const what = String(q.get('what') || '').trim()
+      const dueRaw = String(q.get('due') || '').trim()
+      if (!who || !what) return { ok: false, message: '谁和什么事都要填' }
+      const due = dueRaw ? parseDateToken(dueRaw) : null
+      if (dueRaw && !due) return { ok: false, message: `没看懂日期「${dueRaw}」` }
+      const data = await loadDebts(dir())
+      const { data: next, item } = addDebt(data, {
+        who,
+        what,
+        due: due || addDays(new Date(), settings().defaultDays),
+        chatId: 'panel',
+      })
+      await saveDebts(dir(), next)
+      return { ok: true, message: `记下了：${item.who} · ${item.what}（${shortDue(item.due)}）` }
+    }, { access: 'panel' })
+
+    api.route('/update', async (req) => {
+      const q = queryOf(req)
+      const index = Number(q.get('index'))
+      if (!Number.isInteger(index) || index < 1) return { ok: false, message: '编号不对' }
+      const patch = {}
+      const what = String(q.get('what') || '').trim()
+      const dueRaw = String(q.get('due') || '').trim()
+      if (what) patch.what = what
+      if (dueRaw) {
+        const due = parseDateToken(dueRaw)
+        if (!due) return { ok: false, message: `没看懂日期「${dueRaw}」` }
+        patch.due = due
+      }
+      if (!patch.what && !patch.due) return { ok: false, message: '没改什么' }
+      const data = await loadDebts(dir())
+      const r = updateDebt(data, index, patch)
+      if (!r.ok) return { ok: false, message: r.message }
+      await saveDebts(dir(), r.data)
+      return { ok: true, message: `第 ${index} 条改成：${r.item.who} · ${r.item.what}` }
+    }, { access: 'panel' })
+
+    api.route('/draws', async (req) => {
+      const keyword = String(queryOf(req).get('keyword') || '').trim()
+      const data = await loadDraws(dir())
+      const items = keyword ? searchDraws(data, keyword, 50) : recentDraws(data, 30)
+      return {
+        ok: true,
+        items: items.map((item) => ({
+          at: item.at,
+          desc: item.desc || '（无说明）',
+          ratio: item.ratio || '',
+          path: item.path || '',
+        })),
+      }
+    }, { access: 'panel' })
 
     // ---- 给她的工具 ----
 

@@ -165,3 +165,32 @@ export function renderDraws(items) {
     return bits.join('｜')
   }).join('\n')
 }
+
+/**
+ * 面板要的数据：能直接 JSON 出去，不用面板自己算日期。
+ * 编号和 /欠账 看到的一致（没清的那份列表里的顺序）。
+ */
+export function panelState(debtData, drawData, now = new Date(), drawLimit = 30) {
+  const open = openDebts(debtData)
+  return {
+    debts: open.map((item, i) => ({
+      index: i + 1,
+      who: item.who,
+      what: item.what,
+      due: item.due,
+      over: overdueDays(item.due, now),
+      phrase: shortDue(item.due, now),
+    })),
+    draws: recentDraws(drawData || { items: [] }, drawLimit).map((item) => ({
+      at: item.at,
+      desc: item.desc || '（无说明）',
+      ratio: item.ratio || '',
+      path: item.path || '',
+    })),
+    stats: {
+      open: open.length,
+      overdue: open.filter((item) => overdueDays(item.due, now) > 0).length,
+      draws: (drawData && drawData.items ? drawData.items.length : 0),
+    },
+  }
+}

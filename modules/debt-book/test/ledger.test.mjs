@@ -11,6 +11,7 @@ import {
   loadDebts,
   loadDraws,
   openDebts,
+  panelState,
   recentDraws,
   renderDigest,
   renderDraws,
@@ -180,4 +181,35 @@ test('ratioLabel 约到最简比', () => {
   assert.equal(ratioLabel({ width: 1024, height: 1536 }), '2:3')
   assert.equal(ratioLabel({ width: 2560, height: 1600 }), '8:5')
   assert.equal(ratioLabel({ width: 0, height: 10 }), '')
+})
+
+test('panelState 给面板的数据：编号和短说法都在', () => {
+  let data = { seq: 0, items: [] }
+  data = addDebt(data, { who: '大哥', what: '壁纸', due: day(-3), now: NOW }).data
+  data = addDebt(data, { who: '同事', what: '换班', due: day(2), now: NOW }).data
+  const draws = addDraw({ seq: 0, items: [] }, { desc: '巷子', path: 'C:/a.png', ratio: '2:3', now: NOW }).data
+  const s = panelState(data, draws, NOW)
+  assert.equal(s.debts.length, 2)
+  assert.equal(s.debts[0].index, 1)
+  assert.equal(s.debts[0].phrase, '欠了 3 天')
+  assert.equal(s.debts[0].over, 3)
+  assert.equal(s.debts[1].phrase, '还有 2 天')
+  assert.equal(s.stats.open, 2)
+  assert.equal(s.stats.overdue, 1)
+  assert.equal(s.stats.draws, 1)
+  assert.equal(s.draws[0].desc, '巷子')
+  assert.equal(s.draws[0].ratio, '2:3')
+})
+
+test('panelState 空账本也给结构，不抛错', () => {
+  const s = panelState({ seq: 0, items: [] }, null, NOW)
+  assert.deepEqual(s.debts, [])
+  assert.deepEqual(s.draws, [])
+  assert.equal(s.stats.open, 0)
+  assert.equal(s.stats.draws, 0)
+})
+
+test('panelState 无说明的画稿标出来', () => {
+  const draws = addDraw({ seq: 0, items: [] }, { desc: '', path: 'C:/b.png', ratio: '1:1', now: NOW }).data
+  assert.equal(panelState({ seq: 0, items: [] }, draws, NOW).draws[0].desc, '（无说明）')
 })

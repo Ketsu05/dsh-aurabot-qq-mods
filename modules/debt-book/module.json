@@ -1,7 +1,7 @@
 {
   "id": "debt-book",
   "name": "欠账本",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "记下答应别人的事和画过的图：每天固定报一次账，/欠账 看、/清了 清、/画稿 找图。",
   "category": "manage",
   "tags": [
