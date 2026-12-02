@@ -29,10 +29,11 @@ const PATH_WINDOW = 30 * 60 * 1000
 export default {
   id: 'draw-ledger',
   name: '画账',
-  version: '1.0.0',
+  version: '1.1.0',
   api: 1,
   description: '画过的图一条一格：画面、衣服、光、文件、备注，存在本地 jsonl 里，只增不删。',
   navGroup: 'home',
+  panel: 'panel.js',
   setup(api) {
     const dir = () => api.dataDir()
     const isOwner = (chat) => Boolean(chat && api.isOwner(chat.userId))
@@ -132,6 +133,60 @@ export default {
         return USAGE
       },
     })
+
+    // ---- 面板接口：只读查询，给 panel.js 用 ----
+
+    const queryOf = (req) => {
+      try {
+        return new URL(String(req?.url || '/'), 'http://panel.local').searchParams
+      } catch (error) {
+        return new URLSearchParams()
+      }
+    }
+
+    api.route('/list', async (req) => {
+      const q = queryOf(req)
+      const keyword = String(q.get('keyword') || '').trim()
+      const outfit = String(q.get('outfit') || '').trim()
+      const withVoid = String(q.get('void') || '') === '1'
+      const limit = Math.min(200, Math.max(1, Number(q.get('limit')) || 60))
+
+      const rows = await all()
+      // 衣服分布：不算作废的，按次数排，面板上做成快捷按钮
+      const bag = new Map()
+      for (const item of rows) {
+        if (item.status === 'void') continue
+        const key = String(item.outfit || '').trim()
+        if (!key) continue
+        bag.set(key, (bag.get(key) || 0) + 1)
+      }
+      const outfits = [...bag.entries()]
+        .map(([name, count]) => ({ outfit: name, count }))
+        .sort((a, b) => b.count - a.count || a.outfit.localeCompare(b.outfit, 'zh-Hans-CN'))
+        .slice(0, 12)
+
+      let items = sorted(rows)
+      if (!withVoid) items = items.filter((x) => x.status !== 'void')
+      if (keyword) items = search(items, keyword, 500)
+      if (outfit) items = items.filter((x) => String(x.outfit).includes(outfit))
+
+      return {
+        ok: true,
+        total: rows.length,
+        shown: Math.min(items.length, limit),
+        outfits,
+        items: items.slice(0, limit).map((x) => ({
+          id: x.id,
+          at: x.at,
+          scene: x.scene,
+          outfit: x.outfit,
+          light: x.light,
+          path: x.path,
+          note: x.note,
+          status: x.status,
+        })),
+      }
+    }, { access: 'panel' })
 
     api.tool(({ chat }) => {
       const tools = [

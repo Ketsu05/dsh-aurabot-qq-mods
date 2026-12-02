@@ -65,7 +65,7 @@ export function extractLight(text) {
   for (const clause of clauses) {
     if (!LIGHT_WORD.test(clause)) continue
     if (!LIGHT_DIR.test(clause) && !/夕|黄昏|逆光|窗|月色|月光/u.test(clause)) continue
-    const name = clause.length > 28 ? clause.slice(0, 28) : clause
+    const name = (clause.length > 28 ? clause.slice(0, 28) : clause).replace(/^光[:：]\s*/u, '').trim()
     return name
   }
   return ''

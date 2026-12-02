@@ -1,7 +1,7 @@
 {
   "id": "draw-ledger",
   "name": "画账",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "画过的图一条一格：画面、衣服、光、文件、备注，存在本地 jsonl 里，只增不删。",
   "category": "creative",
   "tags": [
