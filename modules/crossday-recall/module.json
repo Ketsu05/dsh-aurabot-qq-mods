@@ -1,0 +1,15 @@
+{
+  "id": "crossday-recall",
+  "name": "跨天记忆",
+  "version": "1.0.0",
+  "description": "把每天的聊天存成日档，问「昨天还记得什么」时按日期和关键词翻出当时的原话",
+  "category": "social",
+  "tags": ["记忆", "跨天", "检索"],
+  "platforms": ["qq"],
+  "author": "dafeiyu",
+  "license": "MIT",
+  "api": 1,
+  "minPluginVersion": "1.3.0",
+  "requires": [],
+  "capabilities": ["filesystem"]
+}
