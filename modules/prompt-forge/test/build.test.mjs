@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {
   FACE,
   HEAD,
+  HEAD_DUO,
   PALETTES,
   TAIL,
   TAIL_WIDE,
@@ -98,4 +99,24 @@ test('auditPrompt 抓得出混进来的画风词', () => {
   const a = auditPrompt('1girl, cel shading, lineart, a girl standing, calm, light\n2\n3\n4\n5')
   assert.equal(a.ok, false)
   assert.ok(a.issues.some((x) => x.includes('画风词')))
+})
+test('姿势约束单独一行，插在场景后面、脸前面', () => {
+  const p = composePrompt({ scene: '两人跨坐在沙发上', palette: 'lamp', poseBlock: '【姿势约束】两个人，不许出现第三个人' })
+  const lines = p.split('\n')
+  assert.equal(lines[1], '两人跨坐在沙发上')
+  assert.equal(lines[2], '【姿势约束】两个人，不许出现第三个人')
+  assert.ok(lines.includes(FACE))
+  assert.ok(p.endsWith(TAIL))
+})
+
+test('不给姿势就不多出空行', () => {
+  const a = composePrompt({ scene: '一个人站着' })
+  const b = composePrompt({ scene: '一个人站着', poseBlock: '   ' })
+  assert.equal(a, b)
+})
+test('双人姿势换骨架：2girls，结尾数两个人', () => {
+  const p = composePrompt({ scene: '两人靠在墙边', palette: 'lamp', poseBlock: '【姿势约束】两个人', duo: true })
+  assert.ok(p.startsWith(HEAD_DUO))
+  assert.ok(p.includes('exactly two girls'))
+  assert.ok(!p.includes('exactly two arms and two legs'))
 })

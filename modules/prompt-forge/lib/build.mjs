@@ -3,8 +3,10 @@
 // 七段的固定开头和结尾，一个字都不能改
 export const HEAD = '(masterpiece, best quality, highres:1.2), 1girl, solo, full body,'
 export const HEAD_WIDE = 'wide shot, 16:9 landscape,'
+export const HEAD_DUO = '(masterpiece, best quality, highres:1.2), 2girls,'
 export const FACE = 'waist-length very dark navy-blue hair fading to pale cyan-white at the tips, dark-blue-to-pale-cyan-white gradient hair, thick centre-parted bangs, long side strands framing her face, one small cowlick, deep sapphire blue eyes, saturated sapphire iris, bright cyan rim light on the lower edge of the iris, dark navy outer rim, small dark pupil, clean white highlight, both ears bare, no earrings'
 export const TAIL = 'warm clean colours, nothing falling to black, shallow depth of field, natural adult proportion, highly detailed, delicate skin, exactly two arms and two legs.'
+export const TAIL_DUO = 'warm clean colours, nothing falling to black, shallow depth of field, natural adult proportion, highly detailed, delicate skin, exactly two girls, no third person.'
 export const TAIL_WIDE = 'warm clean colours, nothing falling to black, natural adult proportion, seven and a half heads tall, long slim legs, slim adult build, not chibi, not childlike, not super deformed, highly detailed, delicate skin, exactly two arms and two legs.'
 
 // 配色四选一，句子照人设里的写
@@ -69,13 +71,19 @@ export function composePrompt({
   palette = '',
   mode = 'portrait',
   extra = '',
+  poseBlock = '',
+  duo = false,
   redEyes = false,
 } = {}) {
   const wide = mode === 'wallpaper'
-  const parts = [wide ? HEAD_WIDE : HEAD]
+  const parts = [wide ? HEAD_WIDE : duo ? HEAD_DUO : HEAD]
 
   const body = sentence(scene)
   if (body) parts.push(body)
+
+  // 难姿势的约束（来自 pose-guard）：单独一行，不改七段骨架本身
+  const pose = String(poseBlock || '').trim()
+  if (pose) parts.push(pose)
 
   if (wide) {
     parts.push('her whole body visible from head to feet, she is small in the frame, her height is about 40% of the image height, standing on the ground with a little space under her feet')
@@ -96,7 +104,7 @@ export function composePrompt({
   const bg = [lightLine, extraText].filter(Boolean).join(', ')
   if (bg) parts.push(bg)
 
-  parts.push(wide ? TAIL_WIDE : TAIL)
+  parts.push(wide ? TAIL_WIDE : duo ? TAIL_DUO : TAIL)
   return parts.filter(Boolean).join('\n')
 }
 

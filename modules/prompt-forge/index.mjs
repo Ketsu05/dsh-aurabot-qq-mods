@@ -22,7 +22,7 @@ const BY_CN = Object.fromEntries(Object.entries(PALETTE_CN).map(([k, v]) => [v, 
 export default {
   id: 'prompt-forge',
   name: '提示词生成器',
-  version: '1.1.0',
+  version: '1.2.0',
   api: 1,
   description: '把一句画面拼成七段骨架的完整画图提示词：自动挑配色、剪掉禁忌词、出完还自检一遍。',
   navGroup: 'home',
@@ -63,17 +63,33 @@ export default {
         palette = redEyes ? (guess === 'sunset' ? 'sunset' : 'white') : (guess || 'sunset')
       }
       if (redEyes && (palette === 'rainy' || palette === 'lamp' || palette === 'backlit')) palette = 'white'
+      // 难姿势：问一下 pose-guard 模块（没在跑就跳过，不硬编）
+      let poseBlock = ''
+      let poseName = ''
+      const wanted = String(opts.pose || '').trim()
+      if (wanted) {
+        const guard = api.lazy('pose-guard')
+        const found = guard && typeof guard.promptFor === 'function' ? guard.promptFor(wanted) : ''
+        if (found) {
+          poseBlock = found
+          poseName = wanted
+        } else {
+          poseBlock = `【姿势约束】「${wanted}」这套约束没查到（pose-guard 没开？），按普通姿势画。`
+        }
+      }
       const prompt = composePrompt({
         scene,
         outfit: opts.outfit,
         expression: opts.expression,
         extra: opts.extra,
         palette,
+        poseBlock,
+        duo: Boolean(poseName),
         mode: opts.mode === 'wallpaper' ? 'wallpaper' : 'portrait',
         redEyes,
       })
       const audit = auditPrompt(prompt)
-      return { ok: true, prompt, audit, palette, paletteCn: PALETTE_CN[palette] || palette, redEyes }
+      return { ok: true, prompt, audit, palette, paletteCn: PALETTE_CN[palette] || palette, redEyes, poseName }
     }
 
     const render = (r) => {
@@ -125,6 +141,7 @@ export default {
             palette: { type: 'string', description: '暖夕照 / 冷黑雨夜 / 冷室暖灯 / 逆光高调蓝 / 白底，不填就按场景猜' },
             mode: { type: 'string', description: 'portrait 竖图（默认）或 wallpaper 16:9 横幅' },
             extra: { type: 'string', description: '额外的光或背景一句，可空' },
+            pose: { type: 'string', description: '难姿势的名字（跨坐抱抱、膝盖夹胯、背后抱、公主抱、膝枕、背靠背、侧卧、对视坐）；双人或贴身姿势必须填，会自动去 pose-guard 取约束' },
             redEyes: { type: 'boolean', description: '画的是不是大哥（红瞳角色），不填就按描述自动认' },
           },
           required: ['scene'],
@@ -146,7 +163,7 @@ export default {
       if (kind !== 'private' && kind !== 'social') return ''
       return [
         '画图一律走两步，不许跳：',
-        '① 先调 prompt_build（给它一句画面、服装、表情、配色），拿到它吐出来的 prompt；',
+        '① 先调 prompt_build（给它一句画面、服装、表情、配色）；双人、贴身、抱抱、坐腿上这类难姿势，把姿势名填进 pose 参数，它会去 pose-guard 取约束；',
         '② 再把这个 prompt 原样交给 qq_draw_image 的 prompt 参数，notice 写一句自然的话，然后发出去。',
         '不许自己手写或改写这个 prompt——七段骨架、配色、禁忌词都由 prompt_build 负责。',
         '对方没说要改画之前，不要复用上一轮的 prompt。',

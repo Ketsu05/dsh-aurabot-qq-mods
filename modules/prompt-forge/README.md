@@ -112,3 +112,31 @@ MIT，见 [LICENSE](LICENSE)。
 `prompt_build` 的返回末尾也会跟一句「下一步：把上面这段原样作为 qq_draw_image 的 prompt」，所以就算她漏看规则，工具输出也会再提醒一次。她不需要自己手写骨架、也不用自己判断配色——那两件事都由模块做。
 
 整条链路：`构图与光（预设）→ prompt_build（拼词）→ qq_draw_image（出图）→ draw_note（记账）`。
+## 姿势约束（接 pose-guard）
+
+双人、贴身、抱抱、坐腿上这类难姿势，把姿势名填进 `pose` 参数：
+
+`
+prompt_build({ scene: '她跨坐在沙发上回头', pose: '跨坐抱抱', palette: '冷室暖灯' })
+`
+
+模块会去 `pose-guard` 取这套姿势的构图与肢体约束（人数锁、关节角度、负面词），单独插在场景句后面。没装没开就记一句「没查到」，照普通姿势画，不编。
+
+带姿势时骨架会自动换成双人版：
+
+| | 单人 | 双人（`duo`） |
+|---|---|---|
+| 开头 | `1girl, solo, full body,` | `2girls,` |
+| 结尾 | `… exactly two arms and two legs.` | `… exactly two girls, no third person.` |
+
+两个人最容易翻车的地方是「画出第三个人」或者多一条胳膊，所以人数锁得跟着姿势一起进提示词。
+
+## 能力
+
+`json
+"capabilities": ["plugin-internals"]
+`
+
+`plugin-internals` 只为 `api.lazy('pose-guard')` 取姿势模板。除这一条，模块本身仍是文字进、文字出，不联网、不读写文件、不启动程序。
+
+> 注：`npm run check` 会对这个模块报一条「声明了 plugin-internals，但扫描没发现」——它的扫描规则只认 `api.core` / `api.lib` / `api.dsh`，不认 `api.lazy`。这条声明是真的，警告是扫描的盲区。
