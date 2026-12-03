@@ -22,7 +22,7 @@ const BY_CN = Object.fromEntries(Object.entries(PALETTE_CN).map(([k, v]) => [v, 
 export default {
   id: 'prompt-forge',
   name: '提示词生成器',
-  version: '1.0.0',
+  version: '1.1.0',
   api: 1,
   description: '把一句画面拼成七段骨架的完整画图提示词：自动挑配色、剪掉禁忌词、出完还自检一遍。',
   navGroup: 'home',
@@ -133,7 +133,7 @@ export default {
             if (!r.ok) return { ok: false, message: r.message }
             return {
               ok: true,
-              message: `${r.audit.ok ? '' : '（自检有问题：' + r.audit.issues.join('；') + '）\n'}${r.prompt}`,
+              message: `${r.audit.ok ? '' : '（自检有问题：' + r.audit.issues.join('；') + '）\n'}${r.prompt}\n\n——下一步：把上面这段原样作为 qq_draw_image 的 prompt，notice 写一句自然的话，别改字。`,
               palette: r.palette,
             }
           },
@@ -144,7 +144,13 @@ export default {
 
     api.rule((kind) => {
       if (kind !== 'private' && kind !== 'social') return ''
-      return '别人要画图、或者你要写提示词时，先用 prompt_build 拼（它按七段骨架来、会挑配色、剪禁忌词）；拿到结果直接拿去画，别自己重写一遍。'
+      return [
+        '画图一律走两步，不许跳：',
+        '① 先调 prompt_build（给它一句画面、服装、表情、配色），拿到它吐出来的 prompt；',
+        '② 再把这个 prompt 原样交给 qq_draw_image 的 prompt 参数，notice 写一句自然的话，然后发出去。',
+        '不许自己手写或改写这个 prompt——七段骨架、配色、禁忌词都由 prompt_build 负责。',
+        '对方没说要改画之前，不要复用上一轮的 prompt。',
+      ].join('')
     })
 
     api.log.info(`提示词生成器就绪：默认 ${settings().mode}，配色 ${Object.values(PALETTE_CN).join('/')}`)

@@ -102,3 +102,13 @@ node --test modules/prompt-forge/test/*.test.mjs
 ## 许可
 
 MIT，见 [LICENSE](LICENSE)。
+## 她怎么用（两步，不许跳）
+
+模块启动时给她补了一条规则：
+
+1. 先调 `prompt_build`（一句画面 + 服装 + 表情 + 配色），拿到它吐出来的 `prompt`
+2. 再把这段**原样**交给 `qq_draw_image` 的 `prompt` 参数，`notice` 写一句自然的话
+
+`prompt_build` 的返回末尾也会跟一句「下一步：把上面这段原样作为 qq_draw_image 的 prompt」，所以就算她漏看规则，工具输出也会再提醒一次。她不需要自己手写骨架、也不用自己判断配色——那两件事都由模块做。
+
+整条链路：`构图与光（预设）→ prompt_build（拼词）→ qq_draw_image（出图）→ draw_note（记账）`。
