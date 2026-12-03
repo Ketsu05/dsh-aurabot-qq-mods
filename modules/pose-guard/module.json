@@ -1,0 +1,25 @@
+{
+  "id": "pose-guard",
+  "name": "姿势约束与人体校验",
+  "version": "0.1.0",
+  "description": "把「跨坐抱抱」「膝盖夹胯」这类难姿势翻译成可执行的构图和肢体约束，附人数锁与负面词；可选接远程姿态检测做回查。",
+  "category": "creative",
+  "tags": [
+    "姿势",
+    "构图",
+    "人体",
+    "生图"
+  ],
+  "platforms": [
+    "qq"
+  ],
+  "author": "Lcusar",
+  "license": "MIT",
+  "api": 1,
+  "minPluginVersion": "1.3.0",
+  "requires": [],
+  "capabilities": [
+    "network",
+    "plugin-config"
+  ]
+}
