@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>小世界</title>
+<style>
+  :root {
+    --bg: #10141d;
+    --card: #182031;
+    --line: #2a3450;
+    --text: #dde4f2;
+    --muted: #8b97b0;
+    --accent: #7aa2ff;
+    --she: #ffd479;
+    --private: #ffb27a;
+    --wet: #79b8ff;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font: 13px/1.6 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  header {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: linear-gradient(180deg, #151b28, #10141d);
+  }
+  header .clock { font-size: 19px; font-weight: 600; letter-spacing: .5px; }
+  header .where { color: var(--accent); font-weight: 600; }
+  header .sub { color: var(--muted); font-size: 12px; }
+  header .weather {
+    font-size: 11.5px; padding: 1px 9px; border-radius: 999px;
+    background: rgba(122,162,255,.12); color: #a9c6f5; border: 1px solid rgba(122,162,255,.28);
+  }
+  header .weather.wet { background: rgba(121,184,255,.16); color: var(--wet); border-color: rgba(121,184,255,.4); }
+  header .free {
+    font-size: 11px; padding: 1px 8px; border-radius: 999px;
+    background: rgba(255,212,121,.14); color: var(--she); border: 1px solid rgba(255,212,121,.3);
+  }
+  nav { display: flex; gap: 8px; padding: 10px 16px 0; }
+  nav button {
+    background: var(--card);
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 5px 13px;
+    cursor: pointer;
+    font-size: 12px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  nav button .cnt {
+    font-size: 10px; min-width: 15px; height: 15px; line-height: 15px;
+    border-radius: 999px; background: #2f3c58; color: #a8b6d0; text-align: center; padding: 0 4px;
+  }
+  nav button.on { background: var(--accent); border-color: var(--accent); color: #0d1220; font-weight: 600; }
+  nav button.on .cnt { background: rgba(13,18,32,.28); color: #0d1220; }
+
+  /* 事件卡 */
+  #eventbar {
+    margin: 10px 16px 0; padding: 10px 14px; border-radius: 12px;
+    background: linear-gradient(180deg, rgba(255,178,122,.12), rgba(255,178,122,.05));
+    border: 1px solid rgba(255,178,122,.35);
+  }
+  #eventbar .ev-title { color: #f0b98c; font-weight: 600; font-size: 12.5px; margin-bottom: 2px; }
+  #eventbar .ev-text { color: #d6c3b1; font-size: 12.5px; margin-bottom: 8px; }
+  #eventbar .ev-opt { display: flex; gap: 8px; flex-wrap: wrap; }
+  #eventbar button {
+    background: rgba(255,178,122,.14); color: #f6d3b6; border: 1px solid rgba(255,178,122,.4);
+    border-radius: 8px; padding: 4px 12px; cursor: pointer; font-size: 12px;
+  }
+  #eventbar button:hover { background: rgba(255,178,122,.26); }
+
+  main { flex: 1; display: flex; gap: 12px; padding: 12px 16px 16px; min-height: 0; }
+  .stage { flex: 1; position: relative; min-width: 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--card); }
+  canvas { display: block; width: 100%; height: 100%; }
+  aside { width: 258px; display: flex; flex-direction: column; gap: 9px; min-height: 0; overflow: auto; padding-right: 2px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; flex: none; }
+  .card h3 { margin: 0 0 6px; font-size: 11.5px; color: var(--muted); font-weight: 600; letter-spacing: .6px; display: flex; justify-content: space-between; }
+  .card h3 span { font-weight: 400; color: #6d7a94; }
+  .row { display: flex; align-items: center; gap: 7px; padding: 2px 0; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+  .row .n { font-weight: 600; font-size: 12.5px; }
+  .row .r { color: var(--muted); font-size: 11px; }
+  .row .lv { margin-left: auto; font-size: 10.5px; color: #8fa4c6; }
+  .log { flex: 1 1 auto; overflow: auto; font-size: 12px; min-height: 90px; }
+  .log div { padding: 3px 0; border-bottom: 1px dashed #222c42; color: #b8c2d8; }
+  .log div:last-child { border-bottom: 0; }
+  .empty { color: var(--muted); font-size: 12px; }
+  .snap { white-space: pre-wrap; font-size: 11px; color: #9fb0cc; line-height: 1.65; max-height: 110px; overflow: auto; }
+  .tip { position: absolute; left: 12px; bottom: 10px; color: #6d7a94; font-size: 11px; }
+  .away { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); padding: 2px 0; }
+  .away b { color: #b9c6de; font-weight: 600; }
+  .diary { font-size: 11.8px; color: #c6d0e4; line-height: 1.75; white-space: pre-wrap; max-height: 168px; overflow: auto; }
+  .diary .when { color: #7f8ba3; font-size: 10.5px; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<header>
+  <span class="clock" id="clock">--:--</span>
+  <span class="where" id="where">加载中…</span>
+  <span class="sub" id="sub"></span>
+  <span class="weather" id="weather" style="display:none"></span>
+  <span class="free" id="free" style="display:none">自己的时间</span>
+</header>
+<nav id="tabs"></nav>
+<div id="eventbar" style="display:none"></div>
+<main>
+  <div class="stage"><canvas id="cv"></canvas><div class="tip">点地上的位置，可以把她挪过去</div></div>
+  <aside>
+    <div class="card">
+      <h3>在场</h3>
+      <div id="here" class="empty">…</div>
+    </div>
+    <div class="card">
+      <h3>别处</h3>
+      <div id="away" class="empty">…</div>
+    </div>
+    <div class="card">
+      <h3>熟悉的人 <span id="bondCnt"></span></h3>
+      <div id="bonds" class="empty">…</div>
+    </div>
+    <div class="card">
+      <h3>日记 <span id="diaryCnt"></span></h3>
+      <div id="diary" class="empty">…</div>
+    </div>
+    <div class="card">
+      <h3>她眼里的现在</h3>
+      <div id="snap" class="snap">…</div>
+    </div>
+    <div class="card log">
+      <h3>最近发生</h3>
+      <div id="log" class="empty">…</div>
+    </div>
+  </aside>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id)
+const cv = $('cv')
+const ctx = cv.getContext('2d')
+
+let state = null
+let view = null          // 当前看的是哪个场景（默认跟随她在的场景）
+let dpr = 1
+
+const COLORS = {
+  home:   { floor: '#20283a', wall: '#2a3450', prop: '#2e3a56', propText: '#7f8dab', accent: 'rgba(255,178,122,.14)' },
+  park:   { floor: '#1b2a20', wall: '#243a2c', prop: '#2b4534', propText: '#7d9c88', accent: 'rgba(122,162,255,.14)' },
+  school: { floor: '#1e222e', wall: '#2a3040', prop: '#333c54', propText: '#8b95b3', accent: 'rgba(122,162,255,.14)' },
+}
+
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
+
+function fit() {
+  const box = cv.parentElement.getBoundingClientRect()
+  dpr = Math.min(window.devicePixelRatio || 1, 2)
+  cv.width = Math.max(320, Math.floor(box.width * dpr))
+  cv.height = Math.max(220, Math.floor(box.height * dpr))
+  draw()
+}
+
+async function api(path, body) {
+  const opt = body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : {}
+  const r = await fetch(path, opt)
+  return r.json()
+}
+
+async function load() {
+  try {
+    state = await api('./state')
+    if (!view) view = state.she.scene
+    render()
+  } catch (e) {
+    $('where').textContent = '读取失败'
+  }
+}
+
+function hm(at) {
+  const d = new Date(at)
+  return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0')
+}
+
+function render() {
+  if (!state) return
+  const t = state
+  const sc = t.scenes[t.she.scene] || {}
+  const spot = (sc.spots || []).filter(s => s.id === t.she.spot)[0]
+  $('clock').textContent = t.clock
+  $('where').textContent = (sc.name || '') + (spot ? ' · ' + spot.name : '')
+  $('sub').textContent = `${t.weekday}${t.part}` + (t.routine ? ' · ' + t.routine : '')
+  $('free').style.display = t.free ? '' : 'none'
+
+  const wb = $('weather')
+  if (t.weather) {
+    wb.style.display = ''
+    wb.textContent = t.weather.brief
+    wb.className = 'weather' + (t.weather.wet ? ' wet' : '')
+  } else {
+    wb.style.display = 'none'
+  }
+
+  // tabs（带人数）
+  const tabs = $('tabs')
+  tabs.innerHTML = ''
+  for (const [id, s] of Object.entries(t.scenes)) {
+    const b = document.createElement('button')
+    const n = ((t.everywhere || {})[id] || []).length
+    b.innerHTML = `<span>${esc(s.name)}</span>` + (n ? `<span class="cnt">${n}</span>` : '')
+    if (id === view) b.className = 'on'
+    b.onclick = () => { view = id; render(); draw() }
+    tabs.appendChild(b)
+  }
+
+  // 事件卡
+  renderEvent(t)
+
+  // 在场
+  const hereBox = $('here')
+  if (!t.here || !t.here.length) {
+    hereBox.className = 'empty'
+    hereBox.textContent = '这会儿只有她自己'
+  } else {
+    hereBox.className = ''
+    hereBox.innerHTML = t.here.map(n =>
+      `<div class="row"><span class="dot" style="background:${esc(n.color)}"></span>` +
+      `<span class="n">${esc(n.name)}</span><span class="r">${esc(n.role)} · ${esc(n.spot)}</span>` +
+      (n.bond && n.bond !== '陌生' ? `<span class="lv">${esc(n.bond)}</span>` : '') +
+      `</div>`
+    ).join('')
+  }
+
+  // 别处
+  const away = $('away')
+  const rows = Object.entries(t.everywhere || {})
+    .filter(([id]) => id !== t.she.scene)
+    .map(([id, list]) => {
+      const name = (t.scenes[id] || {}).name || id
+      const names = list.map(x => x.name).join('、')
+      return `<div class="away"><b>${esc(name)}</b><span>${esc(names) || '没人'}</span></div>`
+    })
+  away.className = rows.length ? '' : 'empty'
+  away.innerHTML = rows.join('') || '—'
+
+  // 熟悉的人（只列到「眼熟」以上的，不然一堆「陌生」看着像 bug）
+  const known = (t.bonds || []).filter(b => b.level !== '陌生')
+  const bonds = known.slice(0, 6)
+  const extras = t.residents || []
+  const extraIds = new Set(extras.map(r => r.id))
+  const bondBox = $('bonds')
+  const cnt = []
+  if (known.length) cnt.push(`共 ${known.length} 个`)
+  if (extras.length) cnt.push(`后来搬来 ${extras.length} 人`)
+  $('bondCnt').textContent = cnt.join(' · ')
+  if (!bonds.length) {
+    bondBox.className = 'empty'
+    bondBox.textContent = '还没跟谁熟起来'
+  } else {
+    bondBox.className = ''
+    bondBox.innerHTML = bonds.map(b =>
+      `<div class="row"><span class="dot" style="background:${esc(b.color)}"></span>` +
+      `<span class="n">${esc(b.name)}${extraIds.has(b.id) ? '<span style="font-size:9px;color:#e0b070;border:1px solid #574428;border-radius:4px;padding:0 3px;margin-left:4px;vertical-align:1px">新</span>' : ''}</span>` +
+      `<span class="lv">${esc(b.level)}</span></div>`
+    ).join('')
+  }
+
+  // 日记
+  const dBox = $('diary')
+  const list = t.diary || []
+  $('diaryCnt').textContent = list.length ? `共 ${list.length} 篇` : ''
+  if (!list.length) {
+    dBox.className = 'empty'
+    dBox.textContent = '还没写过（每天 22 点写）'
+  } else {
+    const last = list[0]
+    dBox.className = 'diary'
+    dBox.innerHTML = `<div class="when">${esc(last.date)} · ${hm(last.at)}${last.byModel ? '' : ' · 简记'}</div>` + esc(last.text)
+  }
+
+  $('snap').textContent = t.snapshot || ''
+
+  const logBox = $('log')
+  const logs = (t.log || []).slice(0, 10)
+  if (!logs.length) {
+    logBox.className = 'empty'
+    logBox.textContent = '还没有记录'
+  } else {
+    logBox.className = ''
+    logBox.innerHTML = logs.map(x => {
+      const cls =
+        x.kind === 'ambient' ? ' style="color:#7f8ba3;font-style:italic"' :
+        x.kind === 'event' ? ' style="color:#e8b48c"' :
+        x.kind === 'diary' ? ' style="color:#a8b6d0;font-style:italic"' : ''
+      return `<div${cls}><span style="color:#6d7a94">${hm(x.at)}</span> ${esc(x.text)}</div>`
+    }).join('')
+  }
+  draw()
+}
+
+function renderEvent(t) {
+  const bar = $('eventbar')
+  if (!t.event) {
+    bar.style.display = 'none'
+    bar.innerHTML = ''
+    return
+  }
+  bar.style.display = ''
+  bar.innerHTML =
+    `<div class="ev-title">${esc(t.event.title)}</div>` +
+    `<div class="ev-text">${esc(t.event.text)}</div>` +
+    `<div class="ev-opt">` +
+    t.event.options.map((o, i) => `<button data-opt="${esc(o.id)}">${i + 1}. ${esc(o.label)}</button>`).join('') +
+    `</div>`
+  bar.querySelectorAll('button').forEach((b) => {
+    b.onclick = async () => {
+      await api('./event', { option: b.dataset.opt })
+      await load()
+    }
+  })
+}
+
+function draw() {
+  if (!state || !view) return
+  const sc = state.scenes[view]
+  if (!sc) return
+  const pal = COLORS[view] || COLORS.home
+  const W = cv.width, H = cv.height
+  const pad = 18 * dpr
+  const w = W - pad * 2, h = H - pad * 2
+  const sx = (x) => pad + (x / 100) * w
+  const sy = (y) => pad + (y / 66) * h
+
+  ctx.clearRect(0, 0, W, H)
+
+  // 地面
+  const r = 14 * dpr
+  ctx.beginPath()
+  ctx.moveTo(pad + r, pad)
+  ctx.arcTo(pad + w, pad, pad + w, pad + h, r)
+  ctx.arcTo(pad + w, pad + h, pad, pad + h, r)
+  ctx.arcTo(pad, pad + h, pad, pad, r)
+  ctx.arcTo(pad, pad, pad + w, pad, r)
+  ctx.closePath()
+  ctx.fillStyle = pal.floor
+  ctx.fill()
+  ctx.strokeStyle = pal.wall
+  ctx.lineWidth = 1.5 * dpr
+  ctx.stroke()
+
+  // 天黑/雨天给整个场景压一层色
+  const hour = Number((state.clock || '12:00').split(':')[0])
+  const night = hour >= 20 || hour < 6
+  const wet = state.weather && state.weather.wet && view !== 'home'
+  if (night || wet) {
+    ctx.fillStyle = night ? 'rgba(10,14,26,.28)' : 'rgba(60,90,130,.10)'
+    ctx.beginPath()
+    ctx.roundRect(pad, pad, w, h, r)
+    ctx.fill()
+  }
+
+  // 物件
+  const props = (state.props && state.props[view]) || []
+  for (const p of props) {
+    ctx.fillStyle = p.accent ? pal.accent : pal.prop
+    ctx.strokeStyle = pal.wall
+    ctx.lineWidth = 1 * dpr
+    if (p.t === 'circle') {
+      ctx.beginPath()
+      ctx.arc(sx(p.x), sy(p.y), (p.r / 100) * w, 0, Math.PI * 2)
+      ctx.fill(); ctx.stroke()
+    } else {
+      const x = sx(p.x), y = sy(p.y), pw = (p.w / 100) * w, ph = (p.h / 66) * h
+      ctx.beginPath()
+      ctx.roundRect(x, y, pw, ph, 5 * dpr)
+      ctx.fill()
+      if (p.accent) { ctx.strokeStyle = 'rgba(255,178,122,.5)'; ctx.setLineDash([4 * dpr, 3 * dpr]) }
+      ctx.stroke()
+      ctx.setLineDash([])
+    }
+    if (p.label) {
+      ctx.fillStyle = p.accent ? '#e8b48c' : pal.propText
+      ctx.font = `${p.accent ? 'bold ' : ''}${10 * dpr}px -apple-system, "Microsoft YaHei", sans-serif`
+      ctx.textAlign = 'center'
+      ctx.textBaseline = 'middle'
+      ctx.fillText(p.label, sx(p.x + (p.w || 0) / 2), sy(p.y + (p.h || 0) / 2))
+    }
+  }
+
+  // 位置点
+  for (const s of sc.spots) {
+    const x = sx(s.x), y = sy(s.y)
+    ctx.beginPath()
+    ctx.arc(x, y, 2.6 * dpr, 0, Math.PI * 2)
+    ctx.fillStyle = '#5b6880'
+    ctx.fill()
+    ctx.fillStyle = '#8b97b0'
+    ctx.font = `${10 * dpr}px -apple-system, "Microsoft YaHei", sans-serif`
+    ctx.textAlign = 'center'
+    ctx.textBaseline = 'top'
+    ctx.fillText(s.name, x, y + 5 * dpr)
+  }
+
+  // NPC：同一位置的人按排错开，避免名字叠在一起
+  const groups = new Map()
+  for (const n of (state.here || [])) {
+    if (!groups.has(n.spotId)) groups.set(n.spotId, [])
+    groups.get(n.spotId).push(n)
+  }
+  for (const [spotId, list] of groups) {
+    const spot = sc.spots.find(s => s.id === spotId)
+    if (!spot) continue
+    const n = list.length
+    const step = (n <= 2 ? 24 : 32) * dpr
+    const startX = sx(spot.x) - ((n - 1) * step) / 2
+    list.forEach((p, i) => {
+      const x = startX + i * step
+      const y = sy(spot.y) - 26 * dpr
+      ctx.beginPath()
+      ctx.arc(x, y, 4 * dpr, 0, Math.PI * 2)
+      ctx.fillStyle = p.color || '#8fb8ff'
+      ctx.fill()
+      ctx.fillStyle = '#c8d2e6'
+      ctx.font = `${9.5 * dpr}px -apple-system, "Microsoft YaHei", sans-serif`
+      ctx.textAlign = 'center'
+      ctx.textBaseline = 'bottom'
+      ctx.fillText(p.name, x, y - 5 * dpr)
+    })
+  }
+
+  // 她（画在 NPC 下面一层，避免和站在同一位置的人叠住）
+  const sheSpot = sc.spots.find(s => s.id === state.she.spot) || sc.spots[0]
+  if (sheSpot) {
+    const x = sx(sheSpot.x), y = sy(sheSpot.y) - 12 * dpr
+    const g = ctx.createRadialGradient(x, y, 1 * dpr, x, y, 15 * dpr)
+    g.addColorStop(0, 'rgba(255,212,121,.42)')
+    g.addColorStop(1, 'rgba(255,212,121,0)')
+    ctx.fillStyle = g
+    ctx.beginPath()
+    ctx.arc(x, y, 15 * dpr, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.beginPath()
+    ctx.arc(x, y, 5 * dpr, 0, Math.PI * 2)
+    ctx.fillStyle = '#ffd479'
+    ctx.fill()
+    ctx.fillStyle = '#ffe9b8'
+    ctx.font = `bold ${10.5 * dpr}px -apple-system, "Microsoft YaHei", sans-serif`
+    ctx.textAlign = 'center'
+    ctx.textBaseline = 'bottom'
+    ctx.fillText('她', x, y - 7 * dpr)
+  }
+
+  // 场景说明放右上角
+  if (sc.note) {
+    ctx.fillStyle = 'rgba(150,165,190,.55)'
+    ctx.font = `${10 * dpr}px -apple-system, "Microsoft YaHei", sans-serif`
+    ctx.textAlign = 'right'
+    ctx.textBaseline = 'top'
+    ctx.fillText(sc.note, pad + w - 8 * dpr, pad + 8 * dpr)
+  }
+}
+
+// 点位置 → 把她挪过去（在看别的场景时，第一下是把她叫过去）
+cv.addEventListener('click', async (e) => {
+  if (!state || !view) return
+  if (view !== state.she.scene) {
+    await api('./go', { scene: view })
+    await load()
+    return
+  }
+  const rect = cv.getBoundingClientRect()
+  const cx = (e.clientX - rect.left) / rect.width * cv.width
+  const cy = (e.clientY - rect.top) / rect.height * cv.height
+  const pad = 18 * dpr, w = cv.width - pad * 2, h = cv.height - pad * 2
+  const sc = state.scenes[view]
+  let best = null, bestD = 1e9
+  for (const s of sc.spots) {
+    const x = pad + (s.x / 100) * w, y = pad + (s.y / 66) * h
+    const d = (x - cx) ** 2 + (y - cy) ** 2
+    if (d < bestD) { bestD = d; best = s }
+  }
+  if (best && bestD < (40 * dpr) ** 2) {
+    await api('./move', { scene: view, spot: best.id })
+    await load()
+  }
+})
+
+window.addEventListener('resize', fit)
+fit()
+load()
+setInterval(load, 10000)
+</script>
+</body>
+</html>
