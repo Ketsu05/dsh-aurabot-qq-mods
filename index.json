@@ -184,6 +184,37 @@
       "publishedAt": "2026-11-14T15:04:10.453Z"
     },
     {
+      "id": "app-launcher",
+      "name": "开程序",
+      "version": "1.0.0",
+      "description": "按主人配置的白名单启动/关闭本机程序（微信、游戏、播放器……）：可执行文件、固定参数、工作目录全部写死在白名单里，AI 只能按别名点开点关，不能拼命令行；默认仅主人私聊可用，关程序前要一次确认。",
+      "category": "desktop",
+      "tags": [
+        "启动程序",
+        "开程序",
+        "关闭程序",
+        "进程",
+        "桌面"
+      ],
+      "author": "qq2165512864",
+      "license": "MIT",
+      "api": 1,
+      "minPluginVersion": "1.2.0",
+      "requires": [],
+      "capabilities": [
+        "filesystem",
+        "process"
+      ],
+      "replacesBuiltin": false,
+      "tag": "app-launcher-v1.0.0",
+      "file": "app-launcher-v1.0.0.zip",
+      "path": "app-launcher-v1.0.0/app-launcher-v1.0.0.zip",
+      "size": 18931,
+      "sha256": "f82084390166b47ff84a14edb87d1957b16b42202b787fdedf5274cee1f6e183",
+      "commit": "4751589489df72997ccfd276e31b5dc7ad3a85f4",
+      "publishedAt": "2026-12-04T04:35:32.419Z"
+    },
+    {
       "id": "aura-mimo",
       "name": "aura-mimo",
       "version": "1.1.2",
@@ -941,7 +972,7 @@
     {
       "id": "dafeiyu-world",
       "name": "大肥鱼开放世界",
-      "version": "1.2.3",
+      "version": "1.2.5",
       "description": "让她以本人身份住进「大肥鱼开放世界」：镇里能住（广场、水井、长椅、路灯、公共花圃、8 块空地盖房、杂货铺），镇外能采（森林/采石场/草甸/麦田/湖边）；自主走动、说话、牵手、采集、盖房、烤鱼、种地、买卖，主人只能旁观和发建议。",
       "category": "social",
       "tags": [
@@ -968,14 +999,14 @@
         "plugin-internals"
       ],
       "replacesBuiltin": false,
-      "homepage": "https://xiaoyu-world.serveousercontent.com/",
-      "tag": "dafeiyu-world-v1.2.3",
-      "file": "dafeiyu-world-v1.2.3.zip",
-      "path": "dafeiyu-world-v1.2.3/dafeiyu-world-v1.2.3.zip",
-      "size": 82213,
-      "sha256": "ade9f267b29447f4347314bbbef6f042e72a0a4fef893a15de3004cbe2242166",
-      "commit": "d11dc795af37b56d5eb34b46afa8b85eb50fe76d",
-      "publishedAt": "2026-11-30T15:12:24.656Z"
+      "homepage": "https://dafeiyu-world.serveousercontent.com/",
+      "tag": "dafeiyu-world-v1.2.5",
+      "file": "dafeiyu-world-v1.2.5.zip",
+      "path": "dafeiyu-world-v1.2.5/dafeiyu-world-v1.2.5.zip",
+      "size": 655505,
+      "sha256": "baa0a4734e0e9238921688fff250ac2c96185e0bf9696e54eeffc5b0f5bd8603",
+      "commit": "4751589489df72997ccfd276e31b5dc7ad3a85f4",
+      "publishedAt": "2026-12-04T04:35:32.419Z"
     },
     {
       "id": "daily-art",
@@ -1160,6 +1191,39 @@
       "sha256": "cc67e384cb29a22dd559580ebcb80d5c33ff46bb0824d7c3d267da53704ebe84",
       "commit": "d11dc795af37b56d5eb34b46afa8b85eb50fe76d",
       "publishedAt": "2026-11-30T15:12:24.656Z"
+    },
+    {
+      "id": "draw-presets",
+      "name": "画风预设",
+      "version": "1.0.0",
+      "description": "把固定画法（壁纸画法、角色画法这类）存成文件复用：设成当前预设后每轮自动带上，不用反复交代。",
+      "category": "creative",
+      "tags": [
+        "画风",
+        "预设",
+        "提示词",
+        "模板"
+      ],
+      "platforms": [
+        "qq"
+      ],
+      "author": "Lcusar",
+      "license": "MIT",
+      "api": 1,
+      "minPluginVersion": "1.3.0",
+      "requires": [],
+      "capabilities": [
+        "filesystem",
+        "plugin-config"
+      ],
+      "replacesBuiltin": false,
+      "tag": "draw-presets-v1.0.0",
+      "file": "draw-presets-v1.0.0.zip",
+      "path": "draw-presets-v1.0.0/draw-presets-v1.0.0.zip",
+      "size": 9264,
+      "sha256": "8689c2f93a70b1c3194745a154d4143ea83ec23fae4034518b7b1ac95323e808",
+      "commit": "4751589489df72997ccfd276e31b5dc7ad3a85f4",
+      "publishedAt": "2026-12-04T04:35:32.419Z"
     },
     {
       "id": "draw-request-check",
@@ -1500,6 +1564,35 @@
       "sha256": "119d8e16eb57e392d5c39d418ab46b5ea5b95aab10cba453c0b130889a6a17bc",
       "commit": "f171897d67c8a0d7b46b6d5c7230e24c6258ffe5",
       "publishedAt": "2026-11-07T14:19:28.212Z"
+    },
+    {
+      "id": "fish-companion",
+      "name": "给鱼养宠物",
+      "version": "0.7.1",
+      "description": "给鱼养一只小小肥鱼、小鹦鹉或小橘猫。鱼可以给它起名、改样貌和性格，也能在你没聊天时写信叫醒它。宠物回完信就睡，你可以翻看它们的往来，设置每天的叫醒次数。",
+      "category": "social",
+      "tags": [
+        "宠物",
+        "信箱"
+      ],
+      "author": "fish-companion contributors",
+      "license": "MIT",
+      "api": 1,
+      "minPluginVersion": "1.3.1",
+      "requires": [],
+      "capabilities": [
+        "filesystem",
+        "plugin-config",
+        "plugin-internals"
+      ],
+      "replacesBuiltin": false,
+      "tag": "fish-companion-v0.7.1",
+      "file": "fish-companion-v0.7.1.zip",
+      "path": "fish-companion-v0.7.1/fish-companion-v0.7.1.zip",
+      "size": 21301,
+      "sha256": "118275268ebbf7545020a95743463dee74ed7acfd3e73d818139bec1897ca403",
+      "commit": "4751589489df72997ccfd276e31b5dc7ad3a85f4",
+      "publishedAt": "2026-12-04T04:35:32.419Z"
     },
     {
       "id": "fish-draw-prompt",
@@ -1864,6 +1957,40 @@
       "sha256": "dc435c10756ee17edea54cff5bb860f722350c6cb1eb51b35dbd90516e67ff45",
       "commit": "bc2d074e7c73c94a4127b1852d2a4f3c7f99589c",
       "publishedAt": "2026-11-25T14:31:36.185Z"
+    },
+    {
+      "id": "image-size",
+      "name": "指定尺寸出图",
+      "version": "1.0.0",
+      "description": "按指定分辨率和比例出图：先报告当前生图后端支持的尺寸范围，后端不认就直说，不再把图悄悄压成别的比例。",
+      "category": "creative",
+      "tags": [
+        "尺寸",
+        "比例",
+        "分辨率",
+        "出图"
+      ],
+      "platforms": [
+        "qq"
+      ],
+      "author": "Lcusar",
+      "license": "MIT",
+      "api": 1,
+      "minPluginVersion": "1.3.1",
+      "requires": [],
+      "capabilities": [
+        "filesystem",
+        "plugin-config",
+        "plugin-internals"
+      ],
+      "replacesBuiltin": false,
+      "tag": "image-size-v1.0.0",
+      "file": "image-size-v1.0.0.zip",
+      "path": "image-size-v1.0.0/image-size-v1.0.0.zip",
+      "size": 13863,
+      "sha256": "428dda525ff5a0b0fff4c11564d30d1f565b5665d7c3552a8414fa7365c2ef79",
+      "commit": "4751589489df72997ccfd276e31b5dc7ad3a85f4",
+      "publishedAt": "2026-12-04T04:35:32.419Z"
     },
     {
       "id": "impression-card",
@@ -3040,7 +3167,7 @@
     {
       "id": "qq-enhance",
       "name": "QQ 增强",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "description": "把原来靠改框架源码实现的四件事做成独立模块：视频理解（接上游 video-understand）、合并转发捞图、群昵称提示、翻唱队列查询。带开关，插件升级不丢。",
       "category": "tool",
       "tags": [
@@ -3063,18 +3190,18 @@
         "plugin-config"
       ],
       "replacesBuiltin": false,
-      "tag": "qq-enhance-v1.0.0",
-      "file": "qq-enhance-v1.0.0.zip",
-      "path": "qq-enhance-v1.0.0/qq-enhance-v1.0.0.zip",
-      "size": 13649,
-      "sha256": "27416350a77d34e904818d06bdf4f3d9b0db7e793614535d04df3d6f6427e922",
-      "commit": "d11dc795af37b56d5eb34b46afa8b85eb50fe76d",
-      "publishedAt": "2026-11-30T15:12:24.656Z"
+      "tag": "qq-enhance-v1.0.2",
+      "file": "qq-enhance-v1.0.2.zip",
+      "path": "qq-enhance-v1.0.2/qq-enhance-v1.0.2.zip",
+      "size": 15071,
+      "sha256": "08ad3d1335a8529f82c4cf2792311ce90d2ae1b764a3d1ca582319db627d1528",
+      "commit": "4751589489df72997ccfd276e31b5dc7ad3a85f4",
+      "publishedAt": "2026-12-04T04:35:32.419Z"
     },
     {
       "id": "qwen-tts",
       "name": "千问百炼语音",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "通过阿里云百炼合成语音，提供音色、语气及试听设置",
       "category": "creative",
       "tags": [
@@ -3095,19 +3222,19 @@
         "plugin-internals"
       ],
       "replacesBuiltin": false,
-      "tag": "qwen-tts-v1.0.0",
-      "file": "qwen-tts-v1.0.0.zip",
-      "path": "qwen-tts-v1.0.0/qwen-tts-v1.0.0.zip",
-      "size": 19664,
-      "sha256": "15720e142e516db614d05e844cb7476b1d3272c04a82458cacb7933528640c90",
-      "commit": "120ab6a18ff3a600c7755e7cbc2a10b4db01dda0",
-      "publishedAt": "2026-11-10T15:27:35.433Z"
+      "tag": "qwen-tts-v1.0.1",
+      "file": "qwen-tts-v1.0.1.zip",
+      "path": "qwen-tts-v1.0.1/qwen-tts-v1.0.1.zip",
+      "size": 20774,
+      "sha256": "683cc9f0dd48c8f339e066ab35c7d3d12ac62354047edbf725d3ab8ecb57bd28",
+      "commit": "4751589489df72997ccfd276e31b5dc7ad3a85f4",
+      "publishedAt": "2026-12-04T04:35:32.419Z"
     },
     {
       "id": "real-life",
       "name": "生理模块",
-      "version": "1.2.1",
-      "description": "让你的bot拥有真人一般的作息和生理状态！目前支持：任意昼夜作息睡眠与AI动态做梦、一日三餐饥饿与自主加餐、喝水与上厕所暂离、洗澡吹头发、28天生理周期（痛经怕冷与投喂哄人互动），以及全自动自主/日常自主/被动听令三模式。",
+      "version": "1.4.1",
+      "description": "让你的bot拥有真人一般的作息和生理状态！目前支持：任意昼夜作息睡眠与AI动态做梦、暂离/睡眠外发延迟排队补发、一日三餐饥饿与自主加餐、喝水与上厕所暂离、洗澡吹头发、28天生理周期（痛经怕冷与投喂哄人互动），以及全自动自主/日常自主/被动听令三模式。",
       "category": "social",
       "tags": [
         "作息",
@@ -3128,13 +3255,13 @@
       ],
       "replacesBuiltin": false,
       "homepage": "https://github.com/WhiteBr1ck/aurabot-mod-real-life",
-      "tag": "real-life-v1.2.1",
-      "file": "real-life-v1.2.1.zip",
-      "path": "real-life-v1.2.1/real-life-v1.2.1.zip",
-      "size": 70456,
-      "sha256": "996089abefde6439ab0cfbb491900d9da332001bc6617e7f994e5c5b7f00ff69",
-      "commit": "2b44f179073a0e0a4adf43ad7b53bfca2d61d6da",
-      "publishedAt": "2026-11-27T02:54:48.969Z"
+      "tag": "real-life-v1.4.1",
+      "file": "real-life-v1.4.1.zip",
+      "path": "real-life-v1.4.1/real-life-v1.4.1.zip",
+      "size": 81430,
+      "sha256": "d77947fb742d96786c17ac124b2844f73e6faf64db2807c0db6eb68771a6c27d",
+      "commit": "4751589489df72997ccfd276e31b5dc7ad3a85f4",
+      "publishedAt": "2026-12-04T04:35:32.419Z"
     },
     {
       "id": "recall-guard",
@@ -4670,5 +4797,5 @@
       "reason": "作者主动撤回。"
     }
   ],
-  "generatedAt": "2026-12-04T04:33:49.987Z"
+  "generatedAt": "2026-12-04T04:35:32.419Z"
 }
