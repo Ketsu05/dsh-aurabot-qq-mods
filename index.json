@@ -3097,6 +3097,39 @@
       "publishedAt": "2026-11-25T14:35:21.423Z"
     },
     {
+      "id": "pose-guard",
+      "name": "姿势约束与人体校验",
+      "version": "0.1.0",
+      "description": "把「跨坐抱抱」「膝盖夹胯」这类难姿势翻译成可执行的构图和肢体约束，附人数锁与负面词；可选接远程姿态检测做回查。",
+      "category": "creative",
+      "tags": [
+        "姿势",
+        "构图",
+        "人体",
+        "生图"
+      ],
+      "platforms": [
+        "qq"
+      ],
+      "author": "Lcusar",
+      "license": "MIT",
+      "api": 1,
+      "minPluginVersion": "1.3.0",
+      "requires": [],
+      "capabilities": [
+        "network",
+        "plugin-config"
+      ],
+      "replacesBuiltin": false,
+      "tag": "pose-guard-v0.1.0",
+      "file": "pose-guard-v0.1.0.zip",
+      "path": "pose-guard-v0.1.0/pose-guard-v0.1.0.zip",
+      "size": 12720,
+      "sha256": "2ecc9acd5f4c17558d057fa9337da8946f48d943d33cbe2ac3a12efb650bc208",
+      "commit": "eb49306aa77de53925a40e864be2181df45a88ed",
+      "publishedAt": "2026-12-04T04:58:32.137Z"
+    },
+    {
       "id": "price-watch",
       "name": "价格监控",
       "version": "1.1.0",
@@ -4829,5 +4862,5 @@
       "reason": "作者主动撤回。"
     }
   ],
-  "generatedAt": "2026-12-04T04:37:03.096Z"
+  "generatedAt": "2026-12-04T04:58:32.137Z"
 }
