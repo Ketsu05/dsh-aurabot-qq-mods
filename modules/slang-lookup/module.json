@@ -1,0 +1,14 @@
+{
+  "id": "slang-lookup",
+  "name": "梗与黑话查询",
+  "version": "1.0.0",
+  "description": "群友问「嘉然小姐的狗是谁」这类圈内梗时，从萌娘百科和梗站查词条塞进上下文，说不清就查；只发查询词，不带任何用户数据",
+  "category": "social",
+  "tags": ["梗", "黑话", "萌娘百科", "查词"],
+  "author": "YG",
+  "license": "MIT",
+  "api": 1,
+  "minPluginVersion": "1.2.0",
+  "requires": [],
+  "capabilities": ["network"]
+}
