@@ -1,0 +1,15 @@
+{
+  "id": "consistency-guard",
+  "name": "一致感守卫",
+  "version": "1.0.0",
+  "description": "压低人称归属接反、动作主体安错、一条多步堆叠三类口语错：规则提醒 + 出站兜底 + 短期事实快照",
+  "category": "social",
+  "tags": ["说话一致", "指代", "归属", "出口兜底"],
+  "author": "momo9422",
+  "license": "MIT",
+  "api": 1,
+  "minPluginVersion": "1.2.0",
+  "requires": [],
+  "capabilities": ["filesystem"],
+  "homepage": ""
+}
