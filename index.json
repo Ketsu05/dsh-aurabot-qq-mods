@@ -1563,15 +1563,15 @@
     {
       "id": "gitee-sync",
       "name": "Gitee 备份同步",
-      "version": "1.0.0",
-      "description": "把 Gitee 私有仓库里的备份拉回本地并恢复，补上插件只能推不能拉的那一半；顺带修好 Git Credential Manager 抢答旧令牌导致的推送失败",
+      "version": "1.1.0",
+      "description": "Gitee 双向备份：拉回、全量/配置模块/仅记忆三种恢复模式，以及按内容分块的增量快照",
       "category": "manage",
       "tags": [
         "备份",
         "恢复",
         "Gitee",
         "同步",
-        "换电脑"
+        "增量"
       ],
       "author": "Winston",
       "license": "MIT",
@@ -1586,13 +1586,13 @@
         "plugin-internals"
       ],
       "replacesBuiltin": false,
-      "tag": "gitee-sync-v1.0.0",
-      "file": "gitee-sync-v1.0.0.zip",
-      "path": "gitee-sync-v1.0.0/gitee-sync-v1.0.0.zip",
-      "size": 20286,
-      "sha256": "592f197a6add470ba950ce481501b3c72d979eb51e0b5d545b0989ce45f56332",
-      "commit": "ab71e09699c25868ae45cdcf43b668a0414d1243",
-      "publishedAt": "2026-11-29T08:52:38.286Z"
+      "tag": "gitee-sync-v1.1.0",
+      "file": "gitee-sync-v1.1.0.zip",
+      "path": "gitee-sync-v1.1.0/gitee-sync-v1.1.0.zip",
+      "size": 34528,
+      "sha256": "7c4e8e7e7bfb2b49e0d708d9221b43e78eb117fefae9371585709646507383a5",
+      "commit": "1ed916de963d4dbfa8f4eb5ed91b91f8e556d782",
+      "publishedAt": "2026-12-04T04:33:49.987Z"
     },
     {
       "id": "github-assistant",
@@ -4670,5 +4670,5 @@
       "reason": "作者主动撤回。"
     }
   ],
-  "generatedAt": "2026-12-04T04:32:30.430Z"
+  "generatedAt": "2026-12-04T04:33:49.987Z"
 }
