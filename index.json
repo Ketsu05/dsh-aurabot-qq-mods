@@ -2054,7 +2054,7 @@
     {
       "id": "heybox",
       "name": "刷小黑盒",
-      "version": "1.6.2",
+      "version": "1.6.3",
       "description": "用主人的账号逛小黑盒：看帖子和热评，点赞、评论、发帖。支持谷时逛、扫码登录和浏览器验证。",
       "category": "platform",
       "tags": [
@@ -2075,13 +2075,13 @@
       ],
       "replacesBuiltin": false,
       "homepage": "https://github.com/accomplish07zrh-eng/dsh-aurabot-qq",
-      "tag": "heybox-v1.6.2",
-      "file": "heybox-v1.6.2.zip",
-      "path": "heybox-v1.6.2/heybox-v1.6.2.zip",
-      "size": 95660,
-      "sha256": "97f5764555605ef6c448f4be5cf10e4436f257a4416cbc75a33e78af83e6e134",
-      "commit": "5f6818f1d46fc7536a86da34c210b02db77e52e3",
-      "publishedAt": "2026-11-14T01:02:09.303Z"
+      "tag": "heybox-v1.6.3",
+      "file": "heybox-v1.6.3.zip",
+      "path": "heybox-v1.6.3/heybox-v1.6.3.zip",
+      "size": 95698,
+      "sha256": "d97e93d9b1c852d8ba200e224c51a969ae54d92297b51daa6f96dd358e92ca6c",
+      "commit": "a1f468936931dc56c0a5775269704545548d5523",
+      "publishedAt": "2026-12-04T05:15:54.283Z"
     },
     {
       "id": "history-vault",
@@ -5266,5 +5266,5 @@
       "reason": "作者主动撤回。"
     }
   ],
-  "generatedAt": "2026-12-04T05:06:35.936Z"
+  "generatedAt": "2026-12-04T05:15:54.283Z"
 }
