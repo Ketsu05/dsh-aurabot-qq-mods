@@ -942,6 +942,35 @@
       "publishedAt": "2026-11-16T15:45:11.363Z"
     },
     {
+      "id": "consistency-guard",
+      "name": "一致感守卫",
+      "version": "1.0.0",
+      "description": "压低人称归属接反、动作主体安错、一条多步堆叠三类口语错：规则提醒 + 出站兜底 + 短期事实快照",
+      "category": "social",
+      "tags": [
+        "说话一致",
+        "指代",
+        "归属",
+        "出口兜底"
+      ],
+      "author": "momo9422",
+      "license": "MIT",
+      "api": 1,
+      "minPluginVersion": "1.2.0",
+      "requires": [],
+      "capabilities": [
+        "filesystem"
+      ],
+      "replacesBuiltin": false,
+      "tag": "consistency-guard-v1.0.0",
+      "file": "consistency-guard-v1.0.0.zip",
+      "path": "consistency-guard-v1.0.0/consistency-guard-v1.0.0.zip",
+      "size": 6602,
+      "sha256": "0d5f839cf712a213fc97b8b5b1ee387ef6fc02a92d0448b6a339bcbfbad6a4b5",
+      "commit": "3d1c6867ce0297e2d28b1f658fafc86a20dfc64b",
+      "publishedAt": "2026-12-04T05:00:28.021Z"
+    },
+    {
       "id": "cross-chat-memory",
       "name": "跨聊天近况",
       "version": "0.1.0",
@@ -969,6 +998,37 @@
       "sha256": "5819fc44ba954c85049c848b4cdad09bfa683355f84dbd0af249f8c3d6eb8b45",
       "commit": "8f6ee3c01e03e6ca92291ba7c57ecd3b42a7ece1",
       "publishedAt": "2026-11-25T14:35:21.423Z"
+    },
+    {
+      "id": "crossday-recall",
+      "name": "跨天记忆",
+      "version": "1.0.0",
+      "description": "把每天的聊天存成日档，问「昨天还记得什么」时按日期和关键词翻出当时的原话",
+      "category": "social",
+      "tags": [
+        "记忆",
+        "跨天",
+        "检索"
+      ],
+      "platforms": [
+        "qq"
+      ],
+      "author": "dafeiyu",
+      "license": "MIT",
+      "api": 1,
+      "minPluginVersion": "1.3.0",
+      "requires": [],
+      "capabilities": [
+        "filesystem"
+      ],
+      "replacesBuiltin": false,
+      "tag": "crossday-recall-v1.0.0",
+      "file": "crossday-recall-v1.0.0.zip",
+      "path": "crossday-recall-v1.0.0/crossday-recall-v1.0.0.zip",
+      "size": 16991,
+      "sha256": "b286e152c5b72d24719157dec97a1ab2a00dfe8f69918bc35ef55fe9e102a5aa",
+      "commit": "3d1c6867ce0297e2d28b1f658fafc86a20dfc64b",
+      "publishedAt": "2026-12-04T05:00:28.021Z"
     },
     {
       "id": "ctx-guard",
@@ -1102,6 +1162,39 @@
       "publishedAt": "2026-11-27T02:57:08.029Z"
     },
     {
+      "id": "debt-book",
+      "name": "欠账本",
+      "version": "1.1.0",
+      "description": "记下答应别人的事和画过的图：每天固定报一次账，/欠账 看、/清了 清、/画稿 找图。",
+      "category": "manage",
+      "tags": [
+        "记账",
+        "欠账",
+        "台账",
+        "提醒"
+      ],
+      "platforms": [
+        "qq"
+      ],
+      "author": "Lcusar",
+      "license": "MIT",
+      "api": 1,
+      "minPluginVersion": "1.3.0",
+      "requires": [],
+      "capabilities": [
+        "filesystem",
+        "plugin-config"
+      ],
+      "replacesBuiltin": false,
+      "tag": "debt-book-v1.1.0",
+      "file": "debt-book-v1.1.0.zip",
+      "path": "debt-book-v1.1.0/debt-book-v1.1.0.zip",
+      "size": 18290,
+      "sha256": "e4346911db84e491d83a25ff0a2e5a4a443c486cdad84b230843371e31d39e51",
+      "commit": "3d1c6867ce0297e2d28b1f658fafc86a20dfc64b",
+      "publishedAt": "2026-12-04T05:00:28.021Z"
+    },
+    {
       "id": "deepseek-balance",
       "name": "DeepSeek 余额",
       "version": "1.1.1",
@@ -1223,6 +1316,38 @@
       "sha256": "cc67e384cb29a22dd559580ebcb80d5c33ff46bb0824d7c3d267da53704ebe84",
       "commit": "d11dc795af37b56d5eb34b46afa8b85eb50fe76d",
       "publishedAt": "2026-11-30T15:12:24.656Z"
+    },
+    {
+      "id": "draw-ledger",
+      "name": "画账",
+      "version": "1.1.0",
+      "description": "画过的图一条一格：画面、衣服、光、文件、备注，存在本地 jsonl 里，只增不删。",
+      "category": "creative",
+      "tags": [
+        "画稿",
+        "台账",
+        "衣服",
+        "检索"
+      ],
+      "platforms": [
+        "qq"
+      ],
+      "author": "Lcusar",
+      "license": "MIT",
+      "api": 1,
+      "minPluginVersion": "1.3.0",
+      "requires": [],
+      "capabilities": [
+        "filesystem"
+      ],
+      "replacesBuiltin": false,
+      "tag": "draw-ledger-v1.1.0",
+      "file": "draw-ledger-v1.1.0.zip",
+      "path": "draw-ledger-v1.1.0/draw-ledger-v1.1.0.zip",
+      "size": 13634,
+      "sha256": "9a9f35dd26a630b560dca4028994e37cde634e75dffa31972abf72df722d47ae",
+      "commit": "3d1c6867ce0297e2d28b1f658fafc86a20dfc64b",
+      "publishedAt": "2026-12-04T05:00:28.021Z"
     },
     {
       "id": "draw-presets",
@@ -1658,6 +1783,35 @@
       "publishedAt": "2026-11-25T12:24:42.990Z"
     },
     {
+      "id": "fishguard",
+      "name": "鱼八股自检",
+      "version": "1.0.0",
+      "description": "发出去之前扫一遍禁用措辞（我认 / 说实话 / 客服腔 / 首先其次），命中就删掉那段并记账；也能让她自己先自查",
+      "category": "social",
+      "tags": [
+        "文风",
+        "自检",
+        "去AI味"
+      ],
+      "author": "YG",
+      "license": "MIT",
+      "api": 1,
+      "minPluginVersion": "1.2.0",
+      "requires": [],
+      "capabilities": [
+        "filesystem",
+        "plugin-internals"
+      ],
+      "replacesBuiltin": false,
+      "tag": "fishguard-v1.0.0",
+      "file": "fishguard-v1.0.0.zip",
+      "path": "fishguard-v1.0.0/fishguard-v1.0.0.zip",
+      "size": 13705,
+      "sha256": "ef8067d45fcfcbf6f8e676dcad117be0572bd4bffea8b00c00ea5eeb7753c944",
+      "commit": "3d1c6867ce0297e2d28b1f658fafc86a20dfc64b",
+      "publishedAt": "2026-12-04T05:00:28.021Z"
+    },
+    {
       "id": "fortune",
       "name": "今日运势",
       "version": "1.0.0",
@@ -1989,6 +2143,36 @@
       "sha256": "dc435c10756ee17edea54cff5bb860f722350c6cb1eb51b35dbd90516e67ff45",
       "commit": "bc2d074e7c73c94a4127b1852d2a4f3c7f99589c",
       "publishedAt": "2026-11-25T14:31:36.185Z"
+    },
+    {
+      "id": "idle-state",
+      "name": "待机说明",
+      "version": "1.0.0",
+      "description": "让她答得上「你现在是在待机还是休眠」：汇总插件开关、QQ 网关、生理睡眠、安静时段、中枢忙碌、目的引擎排程的真实状态，说清自己为什么没有动作，以及大概什么时候恢复",
+      "category": "social",
+      "tags": [
+        "待机",
+        "休眠",
+        "状态",
+        "自省"
+      ],
+      "author": "YG",
+      "license": "MIT",
+      "api": 1,
+      "minPluginVersion": "1.2.0",
+      "requires": [],
+      "capabilities": [
+        "plugin-config",
+        "plugin-internals"
+      ],
+      "replacesBuiltin": false,
+      "tag": "idle-state-v1.0.0",
+      "file": "idle-state-v1.0.0.zip",
+      "path": "idle-state-v1.0.0/idle-state-v1.0.0.zip",
+      "size": 14047,
+      "sha256": "d8f7e5571c10f084959762cfca4596a78c163a43f0fabcf8be979ac86376a5bd",
+      "commit": "3d1c6867ce0297e2d28b1f658fafc86a20dfc64b",
+      "publishedAt": "2026-12-04T05:00:28.021Z"
     },
     {
       "id": "image-size",
@@ -2751,6 +2935,36 @@
       "publishedAt": "2026-11-09T09:54:57.521Z"
     },
     {
+      "id": "news-daily",
+      "name": "每日新闻图",
+      "version": "1.1.1",
+      "description": "每天按设定时间自动投送「每天60秒读懂世界」新闻长图，支持多个时间点与多个投送目标",
+      "category": "tool",
+      "tags": [
+        "新闻",
+        "定时",
+        "自动推送",
+        "每日60秒"
+      ],
+      "author": "老爸",
+      "license": "MIT",
+      "api": 1,
+      "minPluginVersion": "1.2.0",
+      "requires": [],
+      "capabilities": [
+        "network",
+        "filesystem"
+      ],
+      "replacesBuiltin": false,
+      "tag": "news-daily-v1.1.1",
+      "file": "news-daily-v1.1.1.zip",
+      "path": "news-daily-v1.1.1/news-daily-v1.1.1.zip",
+      "size": 9954,
+      "sha256": "ce6d1246ee9bca2aa7431526f2bbabe8c085e4d7a5bad2f5034a4222a65fddd1",
+      "commit": "3d1c6867ce0297e2d28b1f658fafc86a20dfc64b",
+      "publishedAt": "2026-12-04T05:00:28.021Z"
+    },
+    {
       "id": "nickname-memory",
       "name": "昵称记忆",
       "version": "1.2.1",
@@ -3329,6 +3543,38 @@
       "publishedAt": "2026-12-04T04:35:32.419Z"
     },
     {
+      "id": "real-world",
+      "name": "小世界",
+      "version": "0.3.1",
+      "description": "给她和你一个专属的小世界：地区内短途、地区间长途都按真实时间走，路上分阶段知道自己在哪；地图预设能存多套随时切换，每个地区自己摆地点（图标、简介、标签、喜好权重），存档按人格各存一份、互不干扰。每晚回访会改写地点描述，也调她对各地的喜好——越喜欢的她越常去，去哪儿由她自己挑；地点会随着她每天的脚步和回访慢慢变样。你想见她，也可以直接邀她出门。",
+      "category": "social",
+      "tags": [
+        "活动范围",
+        "地图",
+        "外出",
+        "行动路径",
+        "作息"
+      ],
+      "author": "YLin55",
+      "license": "MIT",
+      "api": 1,
+      "minPluginVersion": "1.3.0",
+      "requires": [],
+      "capabilities": [
+        "filesystem",
+        "plugin-config",
+        "plugin-internals"
+      ],
+      "replacesBuiltin": false,
+      "tag": "real-world-v0.3.1",
+      "file": "real-world-v0.3.1.zip",
+      "path": "real-world-v0.3.1/real-world-v0.3.1.zip",
+      "size": 54897,
+      "sha256": "af8e39ae21b101e6cd62b239cbd838c3f565b5121911cc19c8e52f1d851d42e0",
+      "commit": "3d1c6867ce0297e2d28b1f658fafc86a20dfc64b",
+      "publishedAt": "2026-12-04T05:00:28.021Z"
+    },
+    {
       "id": "recall-guard",
       "name": "撤回守卫",
       "version": "1.2.2",
@@ -3450,6 +3696,39 @@
       "sha256": "a2fa6371ad6b01ac6a5297e126d2f043986b9bcc1157c72aeb4b767d96f1e586",
       "commit": "8f6ee3c01e03e6ca92291ba7c57ecd3b42a7ece1",
       "publishedAt": "2026-11-25T14:35:21.423Z"
+    },
+    {
+      "id": "reply-check",
+      "name": "异常回复自检",
+      "version": "0.1.0",
+      "description": "读插件日志和聊天流水，找出她说过但说不清、没人接得住的话，并写清楚原因。",
+      "category": "manage",
+      "tags": [
+        "自检",
+        "日志",
+        "排障"
+      ],
+      "platforms": [
+        "qq"
+      ],
+      "author": "aurabot-mods",
+      "license": "MIT",
+      "api": 1,
+      "minPluginVersion": "1.3.0",
+      "requires": [],
+      "capabilities": [
+        "filesystem",
+        "plugin-internals"
+      ],
+      "replacesBuiltin": false,
+      "homepage": "https://github.com/aureth-labs/dsh-aurabot-qq-mods/tree/main/modules/reply-check",
+      "tag": "reply-check-v0.1.0",
+      "file": "reply-check-v0.1.0.zip",
+      "path": "reply-check-v0.1.0/reply-check-v0.1.0.zip",
+      "size": 18921,
+      "sha256": "09393fc030a87d2064bea6596ec737154cee7f3086d50b43407925833c632eb9",
+      "commit": "3d1c6867ce0297e2d28b1f658fafc86a20dfc64b",
+      "publishedAt": "2026-12-04T05:00:28.021Z"
     },
     {
       "id": "rich-input",
@@ -3925,6 +4204,35 @@
       "publishedAt": "2026-11-29T08:54:34.138Z"
     },
     {
+      "id": "slang-lookup",
+      "name": "梗与黑话查询",
+      "version": "1.0.0",
+      "description": "群友问「嘉然小姐的狗是谁」这类圈内梗时，从萌娘百科和梗站查词条塞进上下文，说不清就查；只发查询词，不带任何用户数据",
+      "category": "social",
+      "tags": [
+        "梗",
+        "黑话",
+        "萌娘百科",
+        "查词"
+      ],
+      "author": "YG",
+      "license": "MIT",
+      "api": 1,
+      "minPluginVersion": "1.2.0",
+      "requires": [],
+      "capabilities": [
+        "network"
+      ],
+      "replacesBuiltin": false,
+      "tag": "slang-lookup-v1.0.0",
+      "file": "slang-lookup-v1.0.0.zip",
+      "path": "slang-lookup-v1.0.0/slang-lookup-v1.0.0.zip",
+      "size": 19099,
+      "sha256": "5045fb323b737d1bd8d4ff427d643260ac9a47cb47ec89b4755fc960595f6a37",
+      "commit": "3d1c6867ce0297e2d28b1f658fafc86a20dfc64b",
+      "publishedAt": "2026-12-04T05:00:28.021Z"
+    },
+    {
       "id": "sleep",
       "name": "睡觉做梦",
       "version": "2.1.0",
@@ -4390,6 +4698,38 @@
       "sha256": "c5e189074f82da9ceb17d088a620a5a4f159e43760236219ed0a269eedead6a7",
       "commit": "521656fd11000a042b3cd09f93bb5674a010c099",
       "publishedAt": "2026-11-25T14:15:17.218Z"
+    },
+    {
+      "id": "town",
+      "name": "小世界",
+      "version": "0.4.0",
+      "description": "给她一个小世界：她自己的房间、和主人一起住的家、有邻居的公园、只上半天的学校。有真实天气、会突然发生的小事、跟邻居的熟络度、每天的日记，世界里还能搬进新的人。",
+      "category": "social",
+      "tags": [
+        "世界",
+        "陪伴",
+        "邻居",
+        "日记",
+        "天气"
+      ],
+      "author": "老爸",
+      "license": "MIT",
+      "api": 1,
+      "minPluginVersion": "1.2.0",
+      "requires": [],
+      "capabilities": [
+        "filesystem",
+        "network",
+        "plugin-internals"
+      ],
+      "replacesBuiltin": false,
+      "tag": "town-v0.4.0",
+      "file": "town-v0.4.0.zip",
+      "path": "town-v0.4.0/town-v0.4.0.zip",
+      "size": 65939,
+      "sha256": "7c80ce74a99376c681a67413a3f72336e3699b746652a79686ee17266d5b023c",
+      "commit": "3d1c6867ce0297e2d28b1f658fafc86a20dfc64b",
+      "publishedAt": "2026-12-04T05:00:28.021Z"
     },
     {
       "id": "travel",
@@ -4862,5 +5202,5 @@
       "reason": "作者主动撤回。"
     }
   ],
-  "generatedAt": "2026-12-04T04:58:32.137Z"
+  "generatedAt": "2026-12-04T05:00:28.021Z"
 }
