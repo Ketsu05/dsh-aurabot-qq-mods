@@ -494,6 +494,38 @@
       "publishedAt": "2026-11-12T06:53:24.988Z"
     },
     {
+      "id": "bili",
+      "name": "B站",
+      "version": "1.2.0",
+      "description": "让她自己逛 B 站：刷首页推荐、看视频、评论、回评论、发弹幕；支持私信、评论区 @ 我 回复、点赞收藏、抽帧看画面、发截图、写鱼日记、出日报。",
+      "category": "platform",
+      "tags": [
+        "B站",
+        "刷视频",
+        "弹幕"
+      ],
+      "author": "风止 / Aurabot",
+      "license": "MIT",
+      "api": 1,
+      "minPluginVersion": "1.2.0",
+      "requires": [],
+      "capabilities": [
+        "network",
+        "filesystem",
+        "process",
+        "plugin-config",
+        "plugin-internals"
+      ],
+      "replacesBuiltin": true,
+      "tag": "bili-v1.2.0",
+      "file": "bili-v1.2.0.zip",
+      "path": "bili-v1.2.0/bili-v1.2.0.zip",
+      "size": 84875,
+      "sha256": "c76aef9380595186085fc86830922b927add18449e63eaa0d6d7a96f0b88e695",
+      "commit": "f611c1eac621800bceaec19aa90ff90f1f3ac0e2",
+      "publishedAt": "2026-12-04T04:37:03.096Z"
+    },
+    {
       "id": "bili-dynamic",
       "name": "B站发动态",
       "version": "1.0.0",
@@ -4628,16 +4660,16 @@
     },
     {
       "id": "workgroup",
-      "name": "工作群",
-      "version": "1.1.0",
-      "description": "成员全在白名单的群自动视为工作群：每条必回、给主人完整本机工具、可用独立模型和思考强度，群内不发任何表情",
+      "name": "指挥台",
+      "version": "1.2.0",
+      "description": "把只有你和机器人两个人的 QQ 群变成随时能指挥她干活的地方：每条必回、给主人完整本机工具、产出直接传到群文件、可用独立模型和思考强度，群内不发任何表情",
       "category": "manage",
       "tags": [
-        "工作群",
-        "必回",
-        "本机工具"
+        "指挥台",
+        "2人群",
+        "群文件"
       ],
-      "author": "鲸主",
+      "author": "asyncxt",
       "license": "MIT",
       "api": 1,
       "minPluginVersion": "1.3.0",
@@ -4648,13 +4680,13 @@
       ],
       "replacesBuiltin": false,
       "homepage": "https://github.com/asyncxt/dsh-aurabot-qq-mods",
-      "tag": "workgroup-v1.1.0",
-      "file": "workgroup-v1.1.0.zip",
-      "path": "workgroup-v1.1.0/workgroup-v1.1.0.zip",
-      "size": 11912,
-      "sha256": "8eee162b6b4912ecf61dbcb6e2e2f759b174a2a7499e1d2d1931fe6b8155301e",
-      "commit": "a541a5e2ff515f7dcccccaba4245ad4b123df434",
-      "publishedAt": "2026-11-30T13:10:19.163Z"
+      "tag": "workgroup-v1.2.0",
+      "file": "workgroup-v1.2.0.zip",
+      "path": "workgroup-v1.2.0/workgroup-v1.2.0.zip",
+      "size": 12731,
+      "sha256": "5d9607532263d55cb419408f02e6ab1a7152f6cdb7d9c1a7bf42f1339c0b9f93",
+      "commit": "f611c1eac621800bceaec19aa90ff90f1f3ac0e2",
+      "publishedAt": "2026-12-04T04:37:03.096Z"
     },
     {
       "id": "world-link",
@@ -4797,5 +4829,5 @@
       "reason": "作者主动撤回。"
     }
   ],
-  "generatedAt": "2026-12-04T04:35:32.419Z"
+  "generatedAt": "2026-12-04T04:37:03.096Z"
 }
