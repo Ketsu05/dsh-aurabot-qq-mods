@@ -1,0 +1,14 @@
+{
+  "id": "idle-state",
+  "name": "待机说明",
+  "version": "1.0.0",
+  "description": "让她答得上「你现在是在待机还是休眠」：汇总插件开关、QQ 网关、生理睡眠、安静时段、中枢忙碌、目的引擎排程的真实状态，说清自己为什么没有动作，以及大概什么时候恢复",
+  "category": "social",
+  "tags": ["待机", "休眠", "状态", "自省"],
+  "author": "YG",
+  "license": "MIT",
+  "api": 1,
+  "minPluginVersion": "1.2.0",
+  "requires": [],
+  "capabilities": ["plugin-config", "plugin-internals"]
+}
