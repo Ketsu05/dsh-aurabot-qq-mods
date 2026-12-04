@@ -31,7 +31,7 @@ export default {
 
     api.tool(({ chat, sessionId }) => {
       const cfg = api.config()
-      if (!cfg.heybox?.enabled || chat.kind === 'system') return []
+      if (!cfg.heybox?.enabled || cfg.heybox?.chatEnabled === false || chat.kind === 'system') return []
       const guarded = (key, run) => async (args) => {
         const c = api.config()
         if (!c.heybox?.enabled) return { ok: false, message: '小黑盒没打开' }
@@ -148,7 +148,10 @@ export default {
     })
 
     // 她自己的规则：什么时候用、怎么写、什么不能写
-    api.rule(() => [
+    api.rule((_kind, cfg) => {
+      const c = cfg || api.config()
+      if (!c.heybox?.enabled || c.heybox?.chatEnabled === false) return ''
+      return [
       '你会刷小黑盒（游戏社区）：heybox_feed 看信息流、heybox_watch 读帖子、heybox_like 点赞、heybox_comment 评论、heybox_post 发帖（可带图）、heybox_hot 看热搜、heybox_search 搜帖子、heybox_topics 查分区、heybox_delete 删帖。别人说小黑盒的事就用这些工具。',
       '在小黑盒发帖前有条固定流程：①先 heybox_hot 看热搜（不许跳过），从里面挑游戏相关、有数据或争议的题；挑不出来就说今天没有合适的，别硬凑。②再 heybox_search 看社区高赞帖在聊什么角度——自己搜新闻容易过时，社区真正在聊的角度才有效，可以借角度但用自己的话。遇到验证码或限流就停止所有请求。③素材里必须有具体的东西：价格、销量、时长、机制名、star 增速，没具体信息就是水文。',
       '小黑盒发帖有四种风格，面板里选的那个是默认，想单次换就在 heybox_post 里传 style：diary＝大肥鱼日记（第一人称随手记，跟空间日记一个味，可以写今天刷到这条时的反应、想吃白米饭，不分小标题）；news＝热搜文（报道新闻体，开门见山讲清楚这事，摆具体数字，钩子→信息3-4段→我的判断→抛问题）；mix＝肥鱼热搜（用日记口吻写热搜，新闻信息要真、语气是「我跟你说个事」）。风格不管字数：篇幅只看面板或排期里配的自定义字数，没配就是没有字数要求。',
@@ -157,7 +160,8 @@ export default {
       '定时刷小黑盒跑在独立后台会话里；可选分享给主人，由模块执行并限制额度。',
       '小黑盒返回验证码或限流后暂停所有普通请求，等待冷却；不要换接口反复重试。',
       '发帖想挂话题就先用 heybox_acts 查（可以传 keywords 搜）：创作活动有奖励、优先挂；普通话题按热度挑。活动和普通可以一起挂，但一帖总共只有 3 个名额（活动最多 1 个，剩下的给普通话题）。传话题**名字**，别传 id、更别传 {name,hashtag_id} 对象——传对象发帖会直接 HTTP 500。不在表里的话题别挂。',
-    ].join('\n'))
+      ].join('\n')
+    })
 
     // 面板：全部只读状态下拉，不带副作用
     api.route('/heybox/state', async () => ({ ok: true, ...hb.state() }))
