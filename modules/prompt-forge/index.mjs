@@ -1,6 +1,7 @@
 /** @type {import('../aurabot').AurabotModule} */
 // 提示词生成器：把一句画面拼成她那套七段骨架的完整提示词，顺手挑配色、剪禁忌词。
 import { auditPrompt, composePrompt, isRedEyes, PALETTES, pickPalette } from './lib/build.mjs'
+import { RATIOS, ratioTable, resolveRatio } from './lib/ratios.mjs'
 
 const USAGE = [
   '提示词生成器：',
@@ -22,7 +23,7 @@ const BY_CN = Object.fromEntries(Object.entries(PALETTE_CN).map(([k, v]) => [v, 
 export default {
   id: 'prompt-forge',
   name: '提示词生成器',
-  version: '1.2.0',
+  version: '1.3.0',
   api: 1,
   description: '把一句画面拼成七段骨架的完整画图提示词：自动挑配色、剪掉禁忌词、出完还自检一遍。',
   navGroup: 'home',
@@ -77,6 +78,9 @@ export default {
           poseBlock = `【姿势约束】「${wanted}」这套约束没查到（pose-guard 没开？），按普通姿势画。`
         }
       }
+      // 画幅比例：用户点名了就按那个来，没点就按默认 mode
+      const wantedRatio = resolveRatio(opts.ratio)
+      const ratioMode = wantedRatio && wantedRatio.scaffold === 'wallpaper' ? 'wallpaper' : opts.mode === 'wallpaper' ? 'wallpaper' : 'portrait'
       const prompt = composePrompt({
         scene,
         outfit: opts.outfit,
@@ -85,11 +89,20 @@ export default {
         palette,
         poseBlock,
         duo: Boolean(poseName),
-        mode: opts.mode === 'wallpaper' ? 'wallpaper' : 'portrait',
+        mode: ratioMode,
         redEyes,
       })
       const audit = auditPrompt(prompt)
-      return { ok: true, prompt, audit, palette, paletteCn: PALETTE_CN[palette] || palette, redEyes, poseName }
+      return {
+        ok: true,
+        prompt,
+        audit,
+        palette,
+        paletteCn: PALETTE_CN[palette] || palette,
+        redEyes,
+        poseName,
+        ratio: wantedRatio || null,
+      }
     }
 
     const render = (r) => {
@@ -111,8 +124,9 @@ export default {
           mode = 'wallpaper'
           text = text.replace(/^(横幅|壁纸|wide)\s*/u, '')
         }
+        if (/^(比例|画幅)$/u.test(text)) return ratioTable()
         const kv = {}
-        const rest = text.replace(/(配色|衣服|表情|补充)=([^\s，,]+)/gu, (_, key, value) => {
+        const rest = text.replace(/(配色|衣服|表情|补充|比例|画幅)=([^\s，,]+)/gu, (_, key, value) => {
           kv[key] = value
           return ''
         }).replace(/\s{2,}/gu, ' ').trim()
@@ -122,6 +136,7 @@ export default {
           expression: kv['表情'],
           extra: kv['补充'],
           palette: kv['配色'],
+          ratio: kv['比例'] || kv['画幅'],
           mode,
         })
         return render(r)
@@ -141,6 +156,7 @@ export default {
             palette: { type: 'string', description: '暖夕照 / 冷黑雨夜 / 冷室暖灯 / 逆光高调蓝 / 白底，不填就按场景猜' },
             mode: { type: 'string', description: 'portrait 竖图（默认）或 wallpaper 16:9 横幅' },
             extra: { type: 'string', description: '额外的光或背景一句，可空' },
+            ratio: { type: 'string', description: '画幅比例：1:1 / 3:4 / 2:3 / 9:16 / 4:3 / 3:2 / 16:9 / 21:9，也可以写「竖图」「方图」「宽幅」。不填就用默认画幅' },
             pose: { type: 'string', description: '难姿势的名字（跨坐抱抱、膝盖夹胯、背后抱、公主抱、膝枕、背靠背、侧卧、对视坐）；双人或贴身姿势必须填，会自动去 pose-guard 取约束' },
             redEyes: { type: 'boolean', description: '画的是不是大哥（红瞳角色），不填就按描述自动认' },
           },
@@ -148,9 +164,12 @@ export default {
           execute: async (args = {}) => {
             const r = build(args)
             if (!r.ok) return { ok: false, message: r.message }
+            const sizeHint = r.ratio
+              ? `\n\n画幅：${r.ratio.key}（${r.ratio.label}）→ qq_draw_image 的 shape=${r.ratio.shape}、size=${r.ratio.size}${r.ratio.note ? '；' + r.ratio.note : ''}`
+              : ''
             return {
               ok: true,
-              message: `${r.audit.ok ? '' : '（自检有问题：' + r.audit.issues.join('；') + '）\n'}${r.prompt}\n\n——下一步：把上面这段原样作为 qq_draw_image 的 prompt，notice 写一句自然的话，别改字。`,
+              message: `${r.audit.ok ? '' : '（自检有问题：' + r.audit.issues.join('；') + '）\n'}${r.prompt}${sizeHint}\n\n——下一步：把上面这段原样作为 qq_draw_image 的 prompt，notice 写一句自然的话，别改字。`,
               palette: r.palette,
             }
           },
@@ -167,6 +186,7 @@ export default {
         '② 再把这个 prompt 原样交给 qq_draw_image 的 prompt 参数，notice 写一句自然的话，然后发出去。',
         '不许自己手写或改写这个 prompt——七段骨架、配色、禁忌词都由 prompt_build 负责。',
         '对方没说要改画之前，不要复用上一轮的 prompt。',
+        '画幅比例由对方定：说了「竖图/方图/16:9/手机壁纸」这类就把它填进 ratio；没说就按用途挑一档（全身立绘 2:3、头像 1:1、场景 3:2、壁纸 16:9），拿不准就问一句。比例表在 templates/画幅比例.md，也可以用 /提示词 比例 看。',
       ].join('')
     })
 

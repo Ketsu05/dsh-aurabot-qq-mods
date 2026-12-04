@@ -67,7 +67,7 @@ test('composePrompt 缺段就不塞空行', () => {
 
 test('横幅模式：wide 开头、带比例锁、不带浅景深', () => {
   const p = composePrompt({ scene: '海边黄昏，她站在礁石上', palette: 'sunset', mode: 'wallpaper' })
-  assert.ok(p.startsWith('wide shot, 16:9 landscape,'))
+  assert.ok(p.startsWith('(masterpiece, best quality, highres:1.2), 1girl, solo, wide shot, 16:9 landscape,'))
   assert.ok(p.includes('her whole body visible from head to feet'))
   assert.ok(p.includes('seven and a half heads tall'))
   assert.ok(p.endsWith(TAIL_WIDE))

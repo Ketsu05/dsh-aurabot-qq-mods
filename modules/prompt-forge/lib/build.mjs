@@ -2,7 +2,7 @@
 
 // 七段的固定开头和结尾，一个字都不能改
 export const HEAD = '(masterpiece, best quality, highres:1.2), 1girl, solo, full body,'
-export const HEAD_WIDE = 'wide shot, 16:9 landscape,'
+export const HEAD_WIDE = '(masterpiece, best quality, highres:1.2), 1girl, solo, wide shot, 16:9 landscape,'
 export const HEAD_DUO = '(masterpiece, best quality, highres:1.2), 2girls,'
 export const FACE = 'waist-length very dark navy-blue hair fading to pale cyan-white at the tips, dark-blue-to-pale-cyan-white gradient hair, thick centre-parted bangs, long side strands framing her face, one small cowlick, deep sapphire blue eyes, saturated sapphire iris, bright cyan rim light on the lower edge of the iris, dark navy outer rim, small dark pupil, clean white highlight, both ears bare, no earrings'
 export const TAIL = 'warm clean colours, nothing falling to black, shallow depth of field, natural adult proportion, highly detailed, delicate skin, exactly two arms and two legs.'
@@ -112,7 +112,7 @@ export function composePrompt({
 export function auditPrompt(text) {
   const body = String(text || '')
   const issues = []
-  if (!body.includes('1girl')) issues.push('缺开头')
+  if (!/(?:^|[\s,])(?:1girl|2girls)(?:[\s,]|$)/u.test(body)) issues.push('缺开头')
   if (/\bshallow depth of field\b/u.test(body) && /16:9 landscape/u.test(body)) issues.push('横幅里写了浅景深，会把人压扁')
   if (BANNED.test(body)) issues.push('混进了画风词（赛璐璐/平涂/线稿这类），会跟负面词打架')
   BANNED.lastIndex = 0
