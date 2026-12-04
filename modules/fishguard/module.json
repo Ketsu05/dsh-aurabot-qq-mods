@@ -1,0 +1,14 @@
+{
+  "id": "fishguard",
+  "name": "鱼八股自检",
+  "version": "1.0.0",
+  "api": 1,
+  "description": "发出去之前扫一遍禁用措辞（我认 / 说实话 / 客服腔 / 首先其次），命中就删掉那段并记账；也能让她自己先自查",
+  "category": "social",
+  "tags": ["文风", "自检", "去AI味"],
+  "author": "YG",
+  "license": "MIT",
+  "minPluginVersion": "1.2.0",
+  "requires": [],
+  "capabilities": ["filesystem", "plugin-internals"]
+}
