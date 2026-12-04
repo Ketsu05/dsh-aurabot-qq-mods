@@ -1812,6 +1812,38 @@
       "publishedAt": "2026-12-04T05:00:28.021Z"
     },
     {
+      "id": "fishtalk",
+      "name": "鱼塘",
+      "version": "1.0.0",
+      "description": "语料库、文风包、批注面板、自己学新料：每轮按文风包说话，问条数有 fishtalk_status。",
+      "category": "social",
+      "tags": [
+        "说话",
+        "语料",
+        "文风"
+      ],
+      "author": "ansellchen-boop",
+      "license": "MIT",
+      "api": 1,
+      "minPluginVersion": "1.3.0",
+      "requires": [],
+      "capabilities": [
+        "filesystem",
+        "network",
+        "process",
+        "plugin-config",
+        "plugin-internals"
+      ],
+      "replacesBuiltin": false,
+      "tag": "fishtalk-v1.0.0",
+      "file": "fishtalk-v1.0.0.zip",
+      "path": "fishtalk-v1.0.0/fishtalk-v1.0.0.zip",
+      "size": 89928,
+      "sha256": "5b726b2e22d3df1eacc183e851105330088afb7e1baa999fc9ea651653d198a1",
+      "commit": "226bad4d04e15927039a2522e3bbb256e2946f65",
+      "publishedAt": "2026-12-04T05:06:35.936Z"
+    },
+    {
       "id": "fortune",
       "name": "今日运势",
       "version": "1.0.0",
@@ -5234,5 +5266,5 @@
       "reason": "作者主动撤回。"
     }
   ],
-  "generatedAt": "2026-12-04T05:05:31.183Z"
+  "generatedAt": "2026-12-04T05:06:35.936Z"
 }
