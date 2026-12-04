@@ -1,0 +1,16 @@
+{
+  "id": "reply-check",
+  "name": "异常回复自检",
+  "version": "0.1.0",
+  "api": 1,
+  "description": "读插件日志和聊天流水，找出她说过但说不清、没人接得住的话，并写清楚原因。",
+  "category": "manage",
+  "platforms": ["qq"],
+  "tags": ["自检", "日志", "排障"],
+  "author": "aurabot-mods",
+  "license": "MIT",
+  "minPluginVersion": "1.3.0",
+  "requires": [],
+  "capabilities": ["filesystem", "plugin-internals"],
+  "homepage": "https://github.com/aureth-labs/dsh-aurabot-qq-mods/tree/main/modules/reply-check"
+}
