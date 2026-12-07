@@ -4765,18 +4765,18 @@
     },
     {
       "id": "town",
-      "name": "小世界",
-      "version": "0.4.0",
-      "description": "给她一个小世界：她自己的房间、和主人一起住的家、有邻居的公园、只上半天的学校。有真实天气、会突然发生的小事、跟邻居的熟络度、每天的日记，世界里还能搬进新的人。",
+      "name": "蓝汐小镇",
+      "version": "0.10.23",
+      "description": "给她一座有几百个居民的城：七个分区、92 个地点，居民各有作息。她会饿会累，邻居会来敲门、发消息、约她几点见面——答应了就真的会去；主人也能主动约人在某处碰面，给的零用钱真进钱包，她会讲今天真实发生过的事。自带城市，装上即完整；面板可选模型，世界每 10 秒刷新。",
       "category": "social",
       "tags": [
         "世界",
+        "城市",
         "陪伴",
         "邻居",
-        "日记",
-        "天气"
+        "日记"
       ],
-      "author": "老爸",
+      "author": "Maek",
       "license": "MIT",
       "api": 1,
       "minPluginVersion": "1.2.0",
@@ -4787,13 +4787,13 @@
         "plugin-internals"
       ],
       "replacesBuiltin": false,
-      "tag": "town-v0.4.0",
-      "file": "town-v0.4.0.zip",
-      "path": "town-v0.4.0/town-v0.4.0.zip",
-      "size": 65939,
-      "sha256": "7c80ce74a99376c681a67413a3f72336e3699b746652a79686ee17266d5b023c",
-      "commit": "3d1c6867ce0297e2d28b1f658fafc86a20dfc64b",
-      "publishedAt": "2026-12-04T05:00:28.021Z"
+      "tag": "town-v0.10.23",
+      "file": "town-v0.10.23.zip",
+      "path": "town-v0.10.23/town-v0.10.23.zip",
+      "size": 716259,
+      "sha256": "4e4a7b78de37262eb3dfd8672ad56cc777f4ca5ab6adecb67931a03575ef0527",
+      "commit": "4665f01033c8d9d7fe3999c8523712b809562b21",
+      "publishedAt": "2026-12-07T01:14:59.115Z"
     },
     {
       "id": "travel",
@@ -5266,5 +5266,5 @@
       "reason": "作者主动撤回。"
     }
   ],
-  "generatedAt": "2026-12-04T05:15:54.283Z"
+  "generatedAt": "2026-12-07T01:14:59.115Z"
 }
